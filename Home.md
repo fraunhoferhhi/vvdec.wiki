@@ -1,8 +1,11 @@
-# Introduction
+# Fraunhofer Versatile Video Decoder VVdeC
+
+## Introduction
+
 
 The Fraunhofer Versatile Video Decoder (VVdeC) is a fast VVC x86 software decoder implementation. The decoder supports most standard features available in the Main10 profile, with support for some high-level features still pending.
 
-# Feature overview
+## Feature overview
 
 In the following, the features implemented in the decoder and planned to be implemented are summarized.
 
@@ -17,10 +20,10 @@ Stuff that is in-development should be released soon, stuff that is planned is o
 |Main10|HLS|Sub-pictures|Not supported|Planned|
 |Multi-Layer|-|-|Not supported|Pending|
 
-# Usage
+## Usage
 
 To use the decoder, please download and build the repository as explained in the [README file](https://github.com/fraunhoferhhi/vvdec/blob/master/README.md "README.md"). This will build a library and an application. The application can be used to decompress raw VVC bitstreams into raw YUV files. Please see the help (`vvdecapp --help`) for more information. For now, there is no player or external multimedia framework integration. Those are planned for the future.
 
-# Performance
+## Performance
 
 
