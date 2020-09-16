@@ -1,4 +1,4 @@
-# Fraunhofer Versatile Video Decoder VVdeC
+# VVdeC: Fraunhofer Versatile Video Decoder
 
 ## Introduction
 
