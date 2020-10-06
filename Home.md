@@ -14,9 +14,9 @@ Stuff that is in-development should be released soon, stuff that is planned is o
 |Profile|Category|Feature|Status|Roadmap|
 |-------|--------|-------|------|-------|
 |Main10|Low-level|Core tools|Supported|needs testing|
-|Main10|Low-level|RPR|Experimental|needs testing|
-|Main10|HLS|Multiple slices|Experimental|needs testing|
-|Main10|HLS|Multiple tiles|Experimental|needs testing|
+|Main10|Low-level|RPR|Supported|needs testing|
+|Main10|HLS|Multiple slices|Supported|needs testing|
+|Main10|HLS|Multiple tiles|Supported|needs testing|
 |Main10|HLS|Sub-pictures|Not supported|Planned|
 |Multi-Layer|-|-|Not supported|Pending|
 
