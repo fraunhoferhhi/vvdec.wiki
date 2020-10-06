@@ -24,6 +24,14 @@ Stuff that is in-development should be released soon, stuff that is planned is o
 
 To use the decoder, please download and build the repository as explained in the [README file](https://github.com/fraunhoferhhi/vvdec/blob/master/README.md "README.md"). This will build a library and an application. The application can be used to decompress raw VVC bitstreams into raw YUV files. Please see the help (`vvdecapp --help`) for more information. For now, there is no player or external multimedia framework integration. Those are planned for the future.
 
+## Known issues
+
+### Single-threaded execution
+
+Problem: when starting the decoder with `--threads 1`, I notice that at times more than one core is utilized.
+
+Solution: because of the semantics of the `threads` parameter, a thread pool of size 1 is allocated. Use `--threads=0` not to allocate a thread-pool and execute the decoding in the main thread (possible since version v0.1.2.0).
+
 ## Performance
 
 In the following, the current performance of the first version of the VVdeC library is presented. Each point represents a decoding of a bitstream created with the [VTM-10.0](https://vcgit.hhi.fraunhofer.de/jvet/VVCSoftware_VTM) encoder using the JVET common test conditions, but for every second QP between 21 and 43. The wall-clock time used to calculate the frames per second was measured using the `time` utility.
