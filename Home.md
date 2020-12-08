@@ -1,5 +1,11 @@
 # VVdeC: Fraunhofer Versatile Video Decoder
 
+## Whitepaper
+
+For more up-to date information please see our white-paper.
+
+* VVdeC v0.2.0.0: [VVdeC whitepaper](../data/vvdec-v0.2-r1.pdf)
+
 ## Introduction
 
 
