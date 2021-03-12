@@ -11,7 +11,7 @@ For more up-to date information please see our white-paper.
 
 The Fraunhofer Versatile Video Decoder (VVdeC) is a fast VVC x86 software decoder implementation. The decoder supports most standard features available in the Main10 profile, with support for some high-level features still pending.
 
-## Feature overview (version 0.2.0.0)
+## Feature overview (version 1.0.0)
 
 In the following, the features implemented in the decoder and planned to be implemented are summarized.
 
@@ -26,7 +26,7 @@ Stuff that is in-development should be released soon, stuff that is planned is o
 |Main10|HLS|Sub-pictures|Supported|needs testing|
 |Main10|HLS|Mixed NAL unit types|Supported|needs testing|
 |Main10|HLS|GDR|Supported|needs testing|
-|Multi-Layer|-|-|Not supported|Pending|
+|Multi-Layer|-|-|Not supported|not planned|
 
 ## Usage
 
