@@ -23,7 +23,9 @@ Stuff that is in-development should be released soon, stuff that is planned is o
 |Main10|Low-level|RPR|Supported|needs testing|
 |Main10|HLS|Multiple slices|Supported|needs testing|
 |Main10|HLS|Multiple tiles|Supported|needs testing|
-|Main10|HLS|Sub-pictures|Not supported|Planned|
+|Main10|HLS|Sub-pictures|Supported|needs testing|
+|Main10|HLS|Mixed NAL unit types|Supported|needs testing|
+|Main10|HLS|GDR|Supported|needs testing|
 |Multi-Layer|-|-|Not supported|Pending|
 
 ## Usage
