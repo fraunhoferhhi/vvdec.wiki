@@ -4,6 +4,10 @@
 
 For more up-to date information please see our white-paper.
 
+* VVdeC v1.0.0: [VVdeC whitepaper](https://github.com/fraunhoferhhi/vvdec/wiki/data/vvdec-v1.0.0-v1.pdf)
+
+Previous versions:
+
 * VVdeC v0.2.0.0: [VVdeC whitepaper](https://github.com/fraunhoferhhi/vvdec/wiki/data/vvdec-v0.2-r1.pdf)
 
 ## Introduction
