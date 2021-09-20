@@ -1,4 +1,4 @@
-# How to use VVdeC?
+# How to use VVdeC
 ## 1. Standalone decoder application
 In addition to the C-library, the VVdeC project provides a sample application, which allows to decode raw VVC bitstreams into raw YUV files (for 10-bit input, the output is yuv420p10le format in ffmpeg; for 8-bit input, the output is yuv420p).
 
