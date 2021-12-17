@@ -4,7 +4,7 @@
 
 For more up-to date information please see our white-paper.
 
-* VVdeC v1.2.x: [VVdeC whitepaper](https://github.com/fraunhoferhhi/vvdec/wiki/data/vvdec-v1.2.0-v1.pdf)
+* VVdeC v1.2.x and v1.3.x: [VVdeC whitepaper](https://github.com/fraunhoferhhi/vvdec/wiki/data/vvdec-v1.2.0-v1.pdf)
 
 Previous versions:
 
