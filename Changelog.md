@@ -1,6 +1,14 @@
 This sections shows all the changelog which includes records of major changes, new features and bug fixes.  
 All White papers can also be found for each version.
 
+# v1.3
+* Improved tune-in behavior
+* 3x memory reduction
+* MinGW support
+* Cleanups
+* Minor SIMD improvements
+* WASM improvements (support for 32-bit browsers and theoretically UHD decoding) 
+
 # v1.2
 * White paper: [VVdeC v1.2](https://github.com/fraunhoferhhi/vvdec/wiki/data/vvdec-v1.2.0-v1.pdf)
 * Added WebAssembly build option
