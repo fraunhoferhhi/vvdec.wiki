@@ -160,3 +160,12 @@ dec.delete();
 au.delete();
 frameHandle.delete();
 ```
+
+
+# Known issues
+
+## Single-threaded execution
+
+Problem: when starting the decoder with `--threads 1`, I notice that at times more than one core is utilized.
+
+Solution: because of the semantics of the `threads` parameter, a thread pool of size 1 is allocated. Use `--threads=0` not to allocate a thread-pool and execute the decoding in the main thread (possible since version v0.1.2.0).
