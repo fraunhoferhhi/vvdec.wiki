@@ -49,17 +49,16 @@ In the following, the current performance of the first version of the VVdeC libr
 
 [[img/VVdeC-0.1.0.0_FPSvsBitratevsThreads_v01.png|alt=VVdeC performance]]
 
+## White paper and Publications
+
+Other publications can be found in the [Publications](https://github.com/fraunhoferhhi/vvdec/wiki/Publications) section
+
+For up-to date information please see our white paper: [VVdeC whitepaper](https://github.com/fraunhoferhhi/vvdec/wiki/data/vvdec-v1.2.0-v1.pdf)  
+White papers of previous versions can be found in the [Changelog](https://github.com/fraunhoferhhi/vvdec/wiki/Changelog) section.
+
 ## Contributing
 
 Feel free to contribute. To do so:
 * Fork the current-most state of the master branch
 * Apply the desired changes
 * Create a pull-request to the upstream repository
-
-## Publications
-
-* A. Wieckowski, C. Lehmann, B. Bross, D. Marpe, T. Biatek, M. Raulet, and J. Le Feuvre, “A Complete End-To-End Open Source Toolchain for the Versatile Video Coding (VVC) Standard,“ 29th ACM International Conference on Multimedia (MM’21), 2021. doi: 10.1145/3474085.3478320.
-* A. Wieckowski el al., “Towards a Live Software Decoder Implementation for the Upcoming Versatile Video Coding (VVC) Codec,” IEEE International Conference on Image Processing (ICIP 2020), Virtual Conference, 2020.
-* A. Wieckowski et al., “Update on open, optimized VVC implementations VVenC and VVdeC”, document JVET-W0184, Joint Video Experts Team (JVET), Jul. 2021.
-* A. Wieckowski et al., “Update on open, optimized VVC implementations VVenC and VVdeC”, document JVET-U0135, Joint Video Experts Team (JVET), Jan. 2021.
-* A. Wieckowski et al., “Open optimized VVC encoder (VVenC) and decoder (VVdeC) implementations”, document JVET-T0099, Joint Video Experts Team (JVET), Okt. 2020.
