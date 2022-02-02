@@ -5,17 +5,6 @@
 
 # VVdeC: Fraunhofer Versatile Video Decoder
 
-## Whitepaper
-
-For more up-to date information please see our white-paper.
-
-* VVdeC v1.2.x and v1.3.x: [VVdeC whitepaper](https://github.com/fraunhoferhhi/vvdec/wiki/data/vvdec-v1.2.0-v1.pdf)
-
-Previous versions:
-
-* VVdeC v1.0.0: [VVdeC whitepaper](https://github.com/fraunhoferhhi/vvdec/wiki/data/vvdec-v1.0.0-v1.pdf)
-* VVdeC v0.2.0.0: [VVdeC whitepaper](https://github.com/fraunhoferhhi/vvdec/wiki/data/vvdec-v0.2-r1.pdf)
-
 ## Introduction
 
 The Fraunhofer Versatile Video Decoder (VVdeC) is a fast VVC x86 software decoder implementation. The decoder supports most standard features available in the Main10 profile, with support for some high-level features still pending.
