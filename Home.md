@@ -1,3 +1,8 @@
+| [Build](https://github.com/fraunhoferhhi/vvdec/wiki/Build) | [Usage](https://github.com/fraunhoferhhi/vvdec/wiki/How-to-use-VVdeC) |
+| --- | --- |
+| Compiling,<br />installing and<br />developing for VVdeC | Using VVdeC
+
+
 # VVdeC: Fraunhofer Versatile Video Decoder
 
 ## Whitepaper
