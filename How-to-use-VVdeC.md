@@ -4,7 +4,7 @@ The application can be used to decompress raw VVC bitstreams into y4m or raw YUV
 Please see the help (`vvdecapp --help`) for more information.  
 For now, there is no player or external multimedia framework integration. Those are planned for the future.
 
-# 1. Standalone decoder application
+# Standalone decoder application
 In addition to the C-library, the VVdeC project provides a sample application, which allows to decode raw VVC bitstreams into YUV4MPEG2(y4m) or raw YUV files (for 10-bit input, the output is yuv420p10le format in ffmpeg; for 8-bit input, the output is yuv420p).
 
 Table I: List of important decoder options. For full list please use the --help option.
@@ -38,7 +38,7 @@ vvdecapp -b str.266 -o raw_yuv.y4m
 vvdecapp -b str.266 --y4m -o - | vvencapp -i - -o newstr.266 --y4m
 ```
 
-# 2. Library
+# Library
 
 The VVdeC project provides an easy to use C-library. This section gives a rough overview of how to use the VVdeC library. For simplicity, it assumes the vvdec/vvdec.h header is included and the vvdec.lib or libvvdec.a library is linked statically into the application.
 
@@ -96,7 +96,7 @@ vvdec_accessUnit_free( au );
 vvdec_decoder_close( decoder );
 ```
 
-# 3. WebAssembly Runtime
+# WebAssembly Runtime
 
 VVdeC explicitly supports WebAssembly as a compilation target using Emscripten. The Emscripten SDK needs to be installed, activated and in the PATH as documented on the Emscripten site (https://emscripten.org/). Then, building VVdeC for the WebAssembly runtime is straightforward:
 ```
