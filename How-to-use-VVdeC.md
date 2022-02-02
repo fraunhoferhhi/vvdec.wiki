@@ -28,9 +28,14 @@ OPTION | DEFAULT | DESCRIPTION
 vvdecapp -b str.266 -o raw_yuv.yuv
 ```
 
-* Given a compliant VVC input file str.266, the following call will decode the file into YUV4MPEG2 (y4m):  
+* Decode into YUV4MPEG2 (y4m):  
 ```
 vvdecapp -b str.266 -o raw_yuv.y4m
+```
+
+* Pipe decoded output (e.g. into VVenC)
+```
+vvdecapp -b str.266 --y4m -o - | vvencapp -i - -o newstr.266 --y4m
 ```
 
 # 2. Library
