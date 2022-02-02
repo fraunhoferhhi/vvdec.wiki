@@ -6,14 +6,14 @@ Table I: List of important decoder options. For full list please use the --help 
 
 OPTION | DEFAULT | DESCRIPTION
 -------|---------|------------
---help,-h         | - | Show basic help
---bitstream <str> | - | Raw bitstream input file
---output <str>	  | - | The name of the output raw yuv file (yuv420p10le format)
---threads <int>	  | -1|	Size of the threadpool allocated for decoding. Set to 0 for single-threaded execution and -1 to allocate one thread per core available
---parsedelay <int> | -1| Maximal number of parsed frames waiting for reconstruction. Increases the decoding latency but improves MT scaling. Set to -1 to allow one parse frame delay per core available.
---SEIDecodedPictureHash	|not set|	If the bitstream contains Decoded Picture Hash SEI information, the switch enables the decoder to check the values against the reconstruction
---loops <int>      | 0 | Expert: decode the bitstream file multiple times
---verbosity <int>  | 3 | Verbosity level
+--help,-h             | - | Show basic help
+--bitstream,-b <str>  | - | Raw bitstream input file
+--output,-o <str>     | - | The name of the output raw yuv file (yuv420p10le format)
+--threads,-t <int>    | -1| Size of the threadpool allocated for decoding. Set to 0 for single-threaded execution and -1 to allocate one thread per core available
+--parsedelay,-p <int> | -1| Maximal number of parsed frames waiting for reconstruction. Increases the decoding latency but improves MT scaling. Set to -1 to allow one parse frame delay per core available.
+--SEIDecodedPictureHash,-dpj	|not set|	If the bitstream contains Decoded Picture Hash SEI information, the switch enables the decoder to check the values against the reconstruction
+--loops,-L <int>      | 0 | Expert: decode the bitstream file multiple times
+--verbosity,-v <int>  | 3 | Verbosity level
 
 Example usage: Given a compliant VVC input file str.266, the following call will decode the file into raw YUV raw_yuv.yuv:
 ```
