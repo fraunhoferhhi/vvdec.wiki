@@ -1,26 +1,39 @@
-# How to use VVdeC
-## 1. Standalone decoder application
-In addition to the C-library, the VVdeC project provides a sample application, which allows to decode raw VVC bitstreams into raw YUV files (for 10-bit input, the output is yuv420p10le format in ffmpeg; for 8-bit input, the output is yuv420p).
+To use the decoder, please download and build the repository as explained in the [Build](https://github.com/fraunhoferhhi/vvdec/wiki/Build) section.  
+This will build a library and an application.  
+The application can be used to decompress raw VVC bitstreams into y4m or raw YUV files.  
+Please see the help (`vvdecapp --help`) for more information.  
+For now, there is no player or external multimedia framework integration. Those are planned for the future.
+
+# 1. Standalone decoder application
+In addition to the C-library, the VVdeC project provides a sample application, which allows to decode raw VVC bitstreams into YUV4MPEG2(y4m) or raw YUV files (for 10-bit input, the output is yuv420p10le format in ffmpeg; for 8-bit input, the output is yuv420p).
 
 Table I: List of important decoder options. For full list please use the --help option.
 
 OPTION | DEFAULT | DESCRIPTION
 -------|---------|------------
---help,-h             | - | Show basic help
+--help,-h             | - | Show help
 --bitstream,-b <str>  | - | Raw bitstream input file
---output,-o <str>     | - | The name of the output raw yuv file (yuv420p10le format)
+--output,-o <str>     | - | The name of the raw yuv output file (yuv420p10le format)
+--y4m                 | - | Force y4m output (for pipe output; auto enable for .y4m output file extension)
 --threads,-t <int>    | -1| Size of the threadpool allocated for decoding. Set to 0 for single-threaded execution and -1 to allocate one thread per core available
 --parsedelay,-p <int> | -1| Maximal number of parsed frames waiting for reconstruction. Increases the decoding latency but improves MT scaling. Set to -1 to allow one parse frame delay per core available.
 --SEIDecodedPictureHash,-dph	|not set|	If the bitstream contains Decoded Picture Hash SEI information, the switch enables the decoder to check the values against the reconstruction
 --loops,-L <int>      | 0 | Expert: decode the bitstream file multiple times
 --verbosity,-v <int>  | 3 | Verbosity level
 
-Example usage: Given a compliant VVC input file str.266, the following call will decode the file into raw YUV raw_yuv.yuv:
+## Example usage
+
+* Given a compliant VVC input file str.266, the following call will decode the file into raw YUV raw_yuv.yuv:  
 ```
 vvdecapp -b str.266 -o raw_yuv.yuv
 ```
 
-## 2. Library
+* Given a compliant VVC input file str.266, the following call will decode the file into YUV4MPEG2 (y4m):  
+```
+vvdecapp -b str.266 -o raw_yuv.y4m
+```
+
+# 2. Library
 
 The VVdeC project provides an easy to use C-library. This section gives a rough overview of how to use the VVdeC library. For simplicity, it assumes the vvdec/vvdec.h header is included and the vvdec.lib or libvvdec.a library is linked statically into the application.
 
@@ -78,7 +91,7 @@ vvdec_accessUnit_free( au );
 vvdec_decoder_close( decoder );
 ```
 
-## 3. WebAssembly Runtime
+# 3. WebAssembly Runtime
 
 VVdeC explicitly supports WebAssembly as a compilation target using Emscripten. The Emscripten SDK needs to be installed, activated and in the PATH as documented on the Emscripten site (https://emscripten.org/). Then, building VVdeC for the WebAssembly runtime is straightforward:
 ```
