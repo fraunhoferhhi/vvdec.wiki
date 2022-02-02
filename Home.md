@@ -24,14 +24,6 @@ In the following, the features implemented in the decoder and planned to be impl
 |Main10|HLS|GDR|Supported|needs testing|
 |Multi-Layer|-|-|Not supported|not planned|
 
-## Known issues
-
-### Single-threaded execution
-
-Problem: when starting the decoder with `--threads 1`, I notice that at times more than one core is utilized.
-
-Solution: because of the semantics of the `threads` parameter, a thread pool of size 1 is allocated. Use `--threads=0` not to allocate a thread-pool and execute the decoding in the main thread (possible since version v0.1.2.0).
-
 ## Performance
 
 In the following, the current performance of the first version of the VVdeC library is presented. Each point represents a decoding of a bitstream created with the [VTM-10.0](https://vcgit.hhi.fraunhofer.de/jvet/VVCSoftware_VTM) encoder using the JVET common test conditions, but for every second QP between 21 and 43. The wall-clock time used to calculate the frames per second was measured using the `time` utility.
