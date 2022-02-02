@@ -49,6 +49,13 @@ In the following, the current performance of the first version of the VVdeC libr
 
 [[img/VVdeC-0.1.0.0_FPSvsBitratevsThreads_v01.png|alt=VVdeC performance]]
 
+## Contributing
+
+Feel free to contribute. To do so:
+* Fork the current-most state of the master branch
+* Apply the desired changes
+* Create a pull-request to the upstream repository
+
 ## Publications
 
 * A. Wieckowski, C. Lehmann, B. Bross, D. Marpe, T. Biatek, M. Raulet, and J. Le Feuvre, “A Complete End-To-End Open Source Toolchain for the Versatile Video Coding (VVC) Standard,“ 29th ACM International Conference on Multimedia (MM’21), 2021. doi: 10.1145/3474085.3478320.
