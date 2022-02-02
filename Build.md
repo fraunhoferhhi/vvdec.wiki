@@ -102,3 +102,17 @@ Example using Makefile:
 Example using CMake:  
 `cmake -S . -B build/release-static -DCMAKE_VERBOSE_MAKEFILE=ON -DVVENC_ENABLE_LINK_TIME_OPT=OFF -DCMAKE_TOOLCHAIN_FILE=cmake/toolchains/x86_64-w64-mingw32-gcc-posix-ubuntu2004.cmake -DCMAKE_BUILD_TYPE=Release`
 
+# Testing
+
+The software contains a simple test-suite testing the decoder conformance against the official set
+of conformance test sequences <sup>[1](#ref1)</sup>. To run the test-suite, the project must be built enabling the
+download of the test-sequences:
+
+`make <target> enable-bitstream-download=1`
+
+The actual test can then be run by calling:
+
+`make test-all`
+
+# References
+* <a name="ref1">[1]</a> J. Boyce, E. Alshina, F. Bossen, K. Kawamura, I. Moccagatta, and W. Wan, “Conformance testing for versatile video coding (Draft 6),” document JVET-U2008, Joint Video Experts Team (JVET), Jan. 2021.
