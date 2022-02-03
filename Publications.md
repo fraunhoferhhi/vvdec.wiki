@@ -1,7 +1,10 @@
 In the following, key publications (including standardization input documents) regarding VVdeC, its development and implementation aspects are listed:
 
-* A. Wieckowski, C. Lehmann, B. Bross, D. Marpe, T. Biatek, M. Raulet, and J. Le Feuvre, “**A Complete End-To-End Open Source Toolchain for the Versatile Video Coding (VVC) Standard**,“ 29th ACM International Conference on Multimedia (MM’21), 2021. doi: 10.1145/3474085.3478320.
+For general referencing of VVdeC, please use:
 * A. Wieckowski el al., “**Towards a Live Software Decoder Implementation for the Upcoming Versatile Video Coding (VVC) Codec**,” IEEE International Conference on Image Processing (ICIP 2020), Virtual Conference, 2020.
+
+Other Publications:
+* A. Wieckowski, C. Lehmann, B. Bross, D. Marpe, T. Biatek, M. Raulet, and J. Le Feuvre, “**A Complete End-To-End Open Source Toolchain for the Versatile Video Coding (VVC) Standard**,“ 29th ACM International Conference on Multimedia (MM’21), 2021. doi: 10.1145/3474085.3478320.
 * A. Wieckowski et al., “**Update on open, optimized VVC implementations VVenC and VVdeC**”, document JVET-W0184, Joint Video Experts Team (JVET), Jul. 2021.
 * A. Wieckowski et al., “**Update on open, optimized VVC implementations VVenC and VVdeC**”, document JVET-U0135, Joint Video Experts Team (JVET), Jan. 2021.
 * A. Wieckowski et al., “**Open optimized VVC encoder (VVenC) and decoder (VVdeC) implementations**”, document JVET-T0099, Joint Video Experts Team (JVET), Okt. 2020.
