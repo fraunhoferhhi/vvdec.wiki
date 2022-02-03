@@ -24,8 +24,8 @@ VVdeC can decode raw bitstreams created by any VVC standard compliant encoder, e
 | --- | --- | --- | --- | --- | --- |
 | Win32 :heavy_check_mark:          | x86 :heavy_check_mark:          |                              |                            | | Edge <sup> 3</sup> :heavy_check_mark:
 | x64 :heavy_check_mark:            | x86_64 :heavy_check_mark:       | x64 :heavy_check_mark:       |                               | | Firefox <sup> 3</sup> :heavy_check_mark:
-| armv7 <sup> 1 2</sup> :black_square_button:   | armv7 <sup> 1 2</sup> :black_square_button: | arm64 <sup> 2</sup> :black_square_button: | armv7 <sup> 1 2</sup> :black_square_button:| armv7 <sup> 1 2</sup> :black_square_button: | Chrome <sup> 3</sup> :heavy_check_mark:
-| aarch64 <sup> 1 2</sup> :black_square_button: | aarch64 (2) :black_square_button:  |                              | arm64 <sup> 1 2</sup> :black_square_button: | arm64 <sup> 1 2</sup> :black_square_button: | Safari <sup> 3 4</sup> :heavy_minus_sign:
+| armv7 <sup> 1 2</sup> :black_square_button:   | armv7 <sup> 1 2</sup> :black_square_button: | arm64 <sup> 2</sup> :heavy_check_mark: | armv7 <sup> 1 2</sup> :black_square_button:| armv7 <sup> 1 2</sup> :black_square_button: | Chrome <sup> 3</sup> :heavy_check_mark:
+| aarch64 <sup> 1 2</sup> :black_square_button: | aarch64 <sup> 2</sup> :heavy_check_mark:  |  | aarch64 <sup> 1 2</sup> :black_square_button: | arm64 <sup> 1 2</sup> :black_square_button: | Safari <sup> 3 4</sup> :heavy_minus_sign:
 
 <sup>1 </sup>Needs testing (might already work, or require minor fixed)<br/>
 <sup>2 </sup>Using [SIMD everywhere](https://github.com/simd-everywhere)<br/>
