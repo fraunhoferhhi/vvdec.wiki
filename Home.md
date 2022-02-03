@@ -20,12 +20,72 @@ VVdeC can decode raw bitstreams created by any VVC standard compliant encoder, e
 
 ### Supported architectures
 
-| **Windows** | **Linux** | **MacOS X** | **Android** | **iOS** | **Browser (WASM) **|
-| --- | --- | --- | --- | --- | --- |
-| Win32 :heavy_check_mark:          | x86 :heavy_check_mark:          |                              |                            | | Edge <sup> 3</sup> :heavy_check_mark:
-| x64 :heavy_check_mark:            | x86_64 :heavy_check_mark:       | x64 :heavy_check_mark:       |                               | | Firefox <sup> 3</sup> :heavy_check_mark:
-| armv7 <sup> 1 2</sup> :black_square_button:   | armv7 <sup> 1 2</sup> :black_square_button: | arm64 <sup> 2</sup> :heavy_check_mark: | armv7 <sup> 1 2</sup> :black_square_button:| armv7 <sup> 1 2</sup> :black_square_button: | Chrome <sup> 3</sup> :heavy_check_mark:
-| aarch64 <sup> 1 2</sup> :black_square_button: | aarch64 <sup> 2</sup> :heavy_check_mark:  |  | aarch64 <sup> 1 2</sup> :black_square_button: | arm64 <sup> 1 2</sup> :black_square_button: | Safari <sup> 3 4</sup> :heavy_minus_sign:
+<table>
+  <tr>
+    <td colspan="2" align="center" valign="center"><strong>Windows</strong></td>
+    <td colspan="2" align="center" valign="center"><strong>Linux</strong></td>
+    <td colspan="2" align="center" valign="center"><strong>MacOS X</strong></td>
+    <td colspan="2" align="center" valign="center"><strong>Android</strong></td>
+    <td colspan="2" align="center" valign="center"><strong>iOS</strong></td>
+    <td colspan="2" align="center" valign="center"><strong>Browser (WASM)</strong></td>
+  </tr>
+  <tr>
+    <td>Win32</td>
+    <td>:heavy_check_mark:</td>
+    <td>x86</td>
+    <td>:heavy_check_mark:</td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td>Edge</td>
+    <td>:heavy_check_mark: <sup> 3</sup></td>
+  </tr>
+  <tr>
+    <td>x64</td>
+    <td>:heavy_check_mark:</td>
+    <td>x86_64</td>
+    <td>:heavy_check_mark:</td>
+    <td>x64</td>
+    <td>:heavy_check_mark:</td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td>Firefox</td>
+    <td>:heavy_check_mark: <sup> 3</sup></td>
+  </tr>
+  <tr>
+    <td>armv7</td>
+    <td>:black_square_button: <sup> 1 2</sup></td>
+    <td>armv7</td>
+    <td>:black_square_button: <sup> 1 2</sup></td>
+    <td></td>
+    <td></td>
+    <td>armv7</td>
+    <td>:black_square_button: <sup> 1 2</sup></td>
+    <td>armv7</td>
+    <td>:black_square_button: <sup> 1 2</sup></td>
+    <td>Chrome</td>
+    <td>:heavy_check_mark: <sup> 3</sup></td>
+  </tr>
+  <tr>
+    <td>aarch64</td>
+    <td>:black_square_button: <sup> 1 2</sup></td>
+    <td>aarch64</td>
+    <td>:heavy_check_mark: <sup>2</sup></td>
+    <td>arm64</td>
+    <td>:heavy_check_mark: <sup>2</sup></td>
+    <td>aarch64</td>
+    <td>:black_square_button:<sup> 1 2</sup></td>
+    <td>arm64</td>
+    <td>:black_square_button:<sup> 1 2</sup></td>
+    <td>Safari</td>
+    <td>:heavy_minus_sign: <sup> 3 4</sup></td>
+  </tr>
+</table>
 
 <sup>1 </sup>Needs testing (might already work, or require minor fixed)<br/>
 <sup>2 </sup>Using [SIMD everywhere](https://github.com/simd-everywhere)<br/>
