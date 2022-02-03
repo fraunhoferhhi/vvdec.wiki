@@ -42,6 +42,8 @@ vvdecapp -b str.266 --y4m -o - | vvencapp -i - -o newstr.266 --y4m
 
 The VVdeC project provides an easy to use C-library. This section gives a rough overview of how to use the VVdeC library. For simplicity, it assumes the vvdec/vvdec.h header is included and the vvdec.lib or libvvdec.a library is linked statically into the application.
 
+For a full application example, see [vvdecapp](https://github.com/fraunhoferhhi/vvdec/tree/master/source/App/vvdecapp) sources.
+
 The following steps are required to use the decoder:
 1.	Initialize the decoder:
 ```cpp
@@ -104,6 +106,8 @@ emcmake cmake -B build/wasm
 cmake --build build/wasm
 ```
 The resulting binary and support files vvdecapp.wasm, vvdeapp.worker.js, and vvdecapp.js can be included in a website to build a browser based VVC player. The WASM module exposes an interface similar to the native library but slightly more object-oriented to be easier to use from Javascript code running in the browser.
+
+For a full application example, see [vvcWebPlayer](https://github.com/fraunhoferhhi/vvdecWebPlayer) sources.
 
 The objects like Decoder, AccessUnit, and decoder Parameters are instantiated using the JavaScript “new” operator and deleted using the attached .delete() functions.
 The interface can be used like this:
