@@ -89,8 +89,8 @@ VVdeC can decode raw bitstreams created by any VVC standard compliant encoder, e
 
 :heavy_check_mark: tested and works :black_square_button: needs testing (might already work) :x: does not work
 
-* Support for armv7,aarch64,arm64 by using [SIMD everywhere](https://github.com/simd-everywhere)  
-* Browser(WASM) support through [Emscripten](https://emscripten.org/) compilation to [WebAssembly](https://webassembly.org/) 
+* Support for armv7, aarch64, and arm64 by using [SIMD everywhere](https://github.com/simd-everywhere)  
+* Browser (WASM) support through [Emscripten](https://emscripten.org/) compilation to [WebAssembly](https://webassembly.org/) 
 * Safari: WebKit does not support required WebAssembly features
 
 ## Performance
