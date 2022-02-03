@@ -62,7 +62,7 @@ Feel free to change the commands to satisfy your needs
 `cmake -S . -B build/release-static -DCMAKE_BUILD_TYPE=Release -G "Xcode"`
 
 * Windows sample:  
-'cmake -S . -B build/release-static -DCMAKE_BUILD_TYPE=Release -G "Visual Studio 15 2017 Win64"'
+`cmake -S . -B build/release-static -DCMAKE_BUILD_TYPE=Release -G "Visual Studio 15 2017 Win64"`
 
 After the configure step build the project:  
 
@@ -82,7 +82,7 @@ After the configure step build the project:
 * clean project:  
 `rm -rf build bin lib install`
 
-### special build options
+### Special build options
 The top-level CMakeLists.txt contains some special build options that can be used for the build process.
 Some of the major options for makefile or plain cmake can be found in the following table:
 
@@ -100,7 +100,10 @@ Example using Makefile:
 `make release verbose=1 disable-lto=1 toolchainfile=cmake/toolchains/x86_64-w64-mingw32-gcc-posix-ubuntu2004.cmake`
 
 Example using CMake:  
-`cmake -S . -B build/release-static -DCMAKE_VERBOSE_MAKEFILE=ON -DVVENC_ENABLE_LINK_TIME_OPT=OFF -DCMAKE_TOOLCHAIN_FILE=cmake/toolchains/x86_64-w64-mingw32-gcc-posix-ubuntu2004.cmake -DCMAKE_BUILD_TYPE=Release`
+```
+cmake -S . -B build/release-static -DCMAKE_VERBOSE_MAKEFILE=ON -DVVENC_ENABLE_LINK_TIME_OPT=OFF \
+    -DCMAKE_TOOLCHAIN_FILE=cmake/toolchains/x86_64-w64-mingw32-gcc-posix-ubuntu2004.cmake -DCMAKE_BUILD_TYPE=Release
+```
 
 # Testing
 
