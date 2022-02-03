@@ -24,17 +24,17 @@ OPTION | DEFAULT | DESCRIPTION
 ## Example usage
 
 * Given a compliant VVC input file str.266, the following call will decode the file into raw YUV raw_yuv.yuv:  
-```
+```sh
 vvdecapp -b str.266 -o raw_yuv.yuv
 ```
 
 * Decode into YUV4MPEG2 (y4m):  
-```
+```sh
 vvdecapp -b str.266 -o raw_yuv.y4m
 ```
 
 * Pipe decoded output (e.g. into VVenC)
-```
+```sh
 vvdecapp -b str.266 --y4m -o - | vvencapp -i - -o newstr.266 --y4m
 ```
 
@@ -44,25 +44,25 @@ The VVdeC project provides an easy to use C-library. This section gives a rough 
 
 The following steps are required to use the decoder:
 1.	Initialize the decoder:
-```
+```cpp
 vvdecParams params;
 vvdec_params_default( &params );
 params.logLevel = VVDEC_INFO;
 vvdecDecoder* decoder = vvdec_decoder_open( &params );
 ```
 2.	Allocate and initialize the access unit storage. We assume MaxNaluSize is set to the maximum size of a NAL unit appearing in the bitstream.
-```
+```cpp
 vvdecAccessUnit* au = vvdec_accessUnit_alloc();
 vvdec_accessUnit_default( au ); 
 vvdec_accessUnit_alloc_payload( au, MaxNaluSize );
 ```
 3.	Read one NAL unit from the bitstream (not shown here), assign it to the access unit payload, and set the payloadUsedSize accordingly.
-```
+```cpp
 memcpy( au->payload, &bitstream[naluStart], naluSize );
 au->payloadUsedSize = naluSize;
 ```
 4.	Pass the access unit to the decoder. The decoder will return VVDEC_TRY_AGAIN if it needs more data, or VVDEC_OK when a decoded frame was produced. In that case, the provided frame pointer points to the latter. After the application is done processing the frame it calls vvdec_frame_unref() to allow the decoder to reuse the frame storage.
-```
+```cpp
 vvdecFrame* frame = nullptr;
 int ret   = vvdec_decode( decoder, au, &frame );
 if( ret != VVDEC_OK && ret != VVDEC_TRY_AGAIN ) {
@@ -77,7 +77,7 @@ if ( frame ) {
 ```
 5.	Repeat from steps 3 and 4 until all NAL units have been passed to the decoder. Then start flushing the decoder (step 6).
 6.	Wait for and extract next decoded frame from the decoder. As before, the decoder will return VVDEC_OK, when a frame is produced. When all frames have been decoded VVDEC_EOF will signal the end of the sequence. 
-```
+```cpp
 vvdecFrame* frame = nullptr;
 int ret = vvdec_flush( decoder, &frame );
 if( ret != VVDEC_OK && ret != VVDEC_EOF ) {
@@ -91,7 +91,7 @@ if( frame ) {
 ```
 7.	Repeat step 6, while the decoder returns VVDEC_OK.
 8.	Free decoder and access unit storage.
-```
+```cpp
 vvdec_accessUnit_free( au );
 vvdec_decoder_close( decoder );
 ```
@@ -99,7 +99,7 @@ vvdec_decoder_close( decoder );
 # WebAssembly Runtime
 
 VVdeC explicitly supports WebAssembly as a compilation target using Emscripten. The Emscripten SDK needs to be installed, activated and in the PATH as documented on the Emscripten site (https://emscripten.org/). Then, building VVdeC for the WebAssembly runtime is straightforward:
-```
+```sh
 emcmake cmake -B build/wasm
 cmake --build build/wasm
 ```
@@ -108,14 +108,14 @@ The resulting binary and support files vvdecapp.wasm, vvdeapp.worker.js, and vvd
 The objects like Decoder, AccessUnit, and decoder Parameters are instantiated using the JavaScript “new” operator and deleted using the attached .delete() functions.
 The interface can be used like this:
 1.	Instantiate the WASM module and wrapper:
-```
+```js
 const module_config = {
     mainScriptUrlOrBlob: "path/to/vvdecapp.js",
 };
 const VVdeC = await CreateVVdeC(module_config);
 ```
 2.	Create the decoder instance, AccessUnit, and FrameHandle. The latter is a tiny class to receive frames from the decoder instead of the double pointer in the native library.
-```
+```js
 const params = new VVdeC.Params();
 params.threads = 10;
 const dec = new VVdeC.Decoder(params);
@@ -125,7 +125,7 @@ au.alloc_payload(100000);
 const frameHandle = new VVdeC.FrameHandle();
 ```
 3.	Copy NAL unit data to AccessUnit payload, and pass to the decoder. The decode() function call accepts a FrameHandle object to receive the produced fame. The data pointers of the frame’s planes are represented as Uint8- or Uint16Arrays depending of the bit depth of the Frame.
-```
+```js
 au.payload.set(nalu);
 au.payloadUsedSize = nalu.byteLength;
 let ret = dec.decode(au, frameHandle);
@@ -141,7 +141,7 @@ if (frameHandle.frame) {
 ```
 4.	Repeat step 3 until all NAL units have been passed to the decoder.
 5.	Repeatedly flush the decoder, until it returns -50 (EOF).
-```
+```js
 int ret = dec.flush(frameHandle);
 if (ret !== 0 && ret !== -50) {
   return -1;
@@ -155,7 +155,7 @@ if (frameHandle.frame) {
 }
 ```
 6.	Release the decoder, access unit and frame handle.
-```
+```js
 dec.delete();
 au.delete();
 frameHandle.delete();
