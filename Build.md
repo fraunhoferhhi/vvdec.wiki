@@ -121,7 +121,7 @@ The actual test can then be run by calling:
 
 ## SIMDe
 SIMDe is a fast and portable implementation of [SIMD intrinsics](https://en.wikipedia.org/wiki/Single_instruction,_multiple_data) on hardware which doesn't natively support them, such as calling [SSE](https://en.wikipedia.org/wiki/Streaming_SIMD_Extensions) functions on [ARM](https://en.wikipedia.org/wiki/ARM_architecture).  
-The external library is available under MIT license at [https://github.com/simd-everywhere/simde](https://github.com/simd-everywhere/simde).  
+The external library is available under MIT license at [https://github.com/simd-everywhere/simde](https://github.com/simd-everywhere/simde).
 Please see [COPYING](https://github.com/simd-everywhere/simde/blob/master/COPYING) for the terms of use of the contents of this library.
 
 # References
