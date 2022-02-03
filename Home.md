@@ -41,7 +41,7 @@ VVdeC can decode raw bitstreams created by any VVC standard compliant encoder, e
     <td></td>
     <td></td>
     <td>Edge</td>
-    <td>:heavy_check_mark: <sup> 3</sup></td>
+    <td>:heavy_check_mark:</td>
   </tr>
   <tr>
     <td>x64</td>
@@ -55,44 +55,43 @@ VVdeC can decode raw bitstreams created by any VVC standard compliant encoder, e
     <td></td>
     <td></td>
     <td>Firefox</td>
-    <td>:heavy_check_mark: <sup> 3</sup></td>
+    <td>:heavy_check_mark:</td>
   </tr>
   <tr>
     <td>armv7</td>
-    <td>:black_square_button: <sup> 1 2</sup></td>
+    <td>:black_square_button:</td>
     <td>armv7</td>
-    <td>:black_square_button: <sup> 1 2</sup></td>
+    <td>:black_square_button:</td>
     <td></td>
     <td></td>
     <td>armv7</td>
-    <td>:black_square_button: <sup> 1 2</sup></td>
+    <td>:black_square_button:</td>
     <td>armv7</td>
-    <td>:black_square_button: <sup> 1 2</sup></td>
+    <td>:black_square_button:</td>
     <td>Chrome</td>
-    <td>:heavy_check_mark: <sup> 3</sup></td>
+    <td>:heavy_check_mark:</td>
   </tr>
   <tr>
     <td>aarch64</td>
-    <td>:black_square_button: <sup> 1 2</sup></td>
+    <td>:black_square_button:</td>
     <td>aarch64</td>
-    <td>:heavy_check_mark: <sup>2</sup></td>
+    <td>:heavy_check_mark:</td>
     <td>arm64</td>
-    <td>:heavy_check_mark: <sup>2</sup></td>
+    <td>:heavy_check_mark:</td>
     <td>aarch64</td>
-    <td>:black_square_button:<sup> 1 2</sup></td>
+    <td>:black_square_button:</td>
     <td>arm64</td>
-    <td>:black_square_button:<sup> 1 2</sup></td>
+    <td>:black_square_button:</td>
     <td>Safari</td>
-    <td>:x: <sup> 3 4</sup></td>
+    <td>:x:</td>
   </tr>
 </table>
 
 :heavy_check_mark: tested and works :black_square_button: needs testing (might already work) :x: does not work
 
-<sup>1 </sup>Needs testing (might already work, or require minor fixed)<br/>
-<sup>2 </sup>Using [SIMD everywhere](https://github.com/simd-everywhere)<br/>
-<sup>3 </sup>Through [Emscripten](https://emscripten.org/) compilation to [WebAssembly](https://webassembly.org/)<br/>
-<sup>4 </sup>WebKit does not support required WebAssembly features<br/>
+* Support for armv7,aarch64,arm64 by using [SIMD everywhere](https://github.com/simd-everywhere)  
+* Browser(WASM) support through [Emscripten](https://emscripten.org/) compilation to [WebAssembly](https://webassembly.org/) 
+* Safari: WebKit does not support required WebAssembly features
 
 ## Performance
 
