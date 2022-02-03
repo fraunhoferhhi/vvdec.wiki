@@ -117,5 +117,12 @@ The actual test can then be run by calling:
 
 `make test-all`
 
+# Third party tools
+
+## SIMDe
+SIMDe is a fast and portable implementation of [SIMD intrinsics](https://en.wikipedia.org/wiki/Single_instruction,_multiple_data) on hardware which doesn't natively support them, such as calling [SSE](https://en.wikipedia.org/wiki/Streaming_SIMD_Extensions) functions on [ARM](https://en.wikipedia.org/wiki/ARM_architecture).  
+The external library is available under MIT license at [https://github.com/simd-everywhere/simde](https://github.com/simd-everywhere/simde).  
+Please see [COPYING](https://github.com/simd-everywhere/simde/blob/master/COPYING) for the terms of use of the contents of this library.
+
 # References
 * <a name="ref1">[1]</a> J. Boyce, E. Alshina, F. Bossen, K. Kawamura, I. Moccagatta, and W. Wan, “Conformance testing for versatile video coding (Draft 6),” document JVET-U2008, Joint Video Experts Team (JVET), Jan. 2021.
