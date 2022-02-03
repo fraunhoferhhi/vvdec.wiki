@@ -116,6 +116,7 @@ White papers of previous versions can be found in the [Changelog](https://github
 Feel free to contribute. To do so:
 * Fork the current-most state of the master branch
 * Apply the desired changes
+* Put your name in AUTHORS.md
 * Create a pull-request to the upstream repository
 
 ## References
