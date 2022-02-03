@@ -16,10 +16,11 @@ OPTION | DEFAULT | DESCRIPTION
 --output,-o <str>     | - | The name of the raw yuv output file (yuv420p10le format)
 --y4m                 | - | Force y4m output (for pipe output; auto enable for .y4m output file extension)
 --threads,-t <int>    | -1| Size of the threadpool allocated for decoding. Set to 0 for single-threaded execution and -1 to allocate one thread per core available
---parsedelay,-p <int> | -1| Maximal number of parsed frames waiting for reconstruction. Increases the decoding latency but improves MT scaling. Set to -1 to allow one parse frame delay per allocated thread.
---SEIDecodedPictureHash,-dph	|not set|	If the bitstream contains Decoded Picture Hash SEI information, the switch enables the decoder to check the values against the reconstruction
---loops,-L <int>      | 0 | Expert: decode the bitstream file multiple times
 --verbosity,-v <int>  | 3 | Verbosity level
+--parsedelay,-p <int>    | -1| Expert: maximal number of parsed frames waiting for reconstruction. Increases the decoding latency but improves MT scaling. Set to -1 to allow one parse frame delay per allocated thread.
+--SEIDecodedPictureHash,-dph |not set| Expert: if the bitstream contains Decoded Picture Hash SEI information, the switch enables the decoder to check the values against the reconstruction
+--loops,-L <int>         | 0 | Expert: decode the bitstream file multiple times
+--CheckYuvMD5,-md5 <str> | - | Expert: check the decoded YUV against a given MD5 hash value (used for testing)
 
 ## Example usage
 
