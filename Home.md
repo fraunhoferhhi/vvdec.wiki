@@ -22,12 +22,12 @@ VVdeC can decode raw bitstreams created by any VVC standard compliant encoder, e
 
 <table>
   <tr>
-    <td colspan="2" align="center" valign="center"><strong>Windows</strong></td>
-    <td colspan="2" align="center" valign="center"><strong>Linux</strong></td>
-    <td colspan="2" align="center" valign="center"><strong>MacOS X</strong></td>
-    <td colspan="2" align="center" valign="center"><strong>Android</strong></td>
-    <td colspan="2" align="center" valign="center"><strong>iOS</strong></td>
-    <td colspan="2" align="center" valign="center"><strong>Browser (WASM)</strong></td>
+    <th colspan="2" align="center" valign="center"><strong>Windows</strong></th>
+    <th colspan="2" align="center" valign="center"><strong>Linux</strong></th>
+    <th colspan="2" align="center" valign="center"><strong>MacOS X</strong></th>
+    <th colspan="2" align="center" valign="center"><strong>Android</strong></th>
+    <th colspan="2" align="center" valign="center"><strong>iOS</strong></th>
+    <th colspan="2" align="center" valign="center"><strong>Browser (WASM)</strong></th>
   </tr>
   <tr>
     <td>Win32</td>
@@ -83,9 +83,11 @@ VVdeC can decode raw bitstreams created by any VVC standard compliant encoder, e
     <td>arm64</td>
     <td>:black_square_button:<sup> 1 2</sup></td>
     <td>Safari</td>
-    <td>:heavy_minus_sign: <sup> 3 4</sup></td>
+    <td>:x: <sup> 3 4</sup></td>
   </tr>
 </table>
+
+:heavy_check_mark: tested and works :black_square_button: needs testing (might already work) :x: does not work
 
 <sup>1 </sup>Needs testing (might already work, or require minor fixed)<br/>
 <sup>2 </sup>Using [SIMD everywhere](https://github.com/simd-everywhere)<br/>
