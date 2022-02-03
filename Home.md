@@ -105,10 +105,9 @@ For general referencing of VVdeC feel free to cite:
 
 * A. Wieckowski el al., “**Towards a Live Software Decoder Implementation for the Upcoming Versatile Video Coding (VVC) Codec**,” IEEE International Conference on Image Processing (ICIP 2020), Virtual Conference, 2020.
 
-Other publications can be found in the [Publications](https://github.com/fraunhoferhhi/vvdec/wiki/Publications) section
+Other publications can be found in the [Publications](https://github.com/fraunhoferhhi/vvdec/wiki/Publications) section.
 
-For up-to date information please see our white paper: [VVdeC whitepaper](https://github.com/fraunhoferhhi/vvdec/wiki/data/vvdec-v1.2.0-v1.pdf)  
-White papers of previous versions can be found in the [Changelog](https://github.com/fraunhoferhhi/vvdec/wiki/Changelog) section.
+For up-to date information please see our white paper: [VVdeC whitepaper](https://github.com/fraunhoferhhi/vvdec/wiki/data/vvdec-v1.2.0-v1.pdf). White papers of previous versions can be found in the [Changelog](https://github.com/fraunhoferhhi/vvdec/wiki/Changelog) section.
 
 ## Contributing
 
