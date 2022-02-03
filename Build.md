@@ -91,10 +91,10 @@ Some of the major options for makefile or plain cmake can be found in the follow
 | CMAKE_VERBOSE_MAKEFILE     | verbose        | Off     | set cmake verbose mode
 | CMAKE_INSTALL_PREFIX       | install-prefix | -       | set install location
 | CMAKE_TOOLCHAIN_FILE       | toolchainfile  | -       | set special toolchain file (e.g. minGW)
-| VVDEC_ENABLE_LINK_TIME_OPT | disable-lto | On     | set link time optimization
+| VVDEC_ENABLE_LINK_TIME_OPT | disable-lto | LTO On  | use link time optimization
 | VVDEC_OPT_TARGET_ARCH      | enable-arch | - | set architecture specific optimization
 | VVDEC_ENABLE_BUILD_TYPE_POSTFIX | enable-build-type-postfix | Off | set build type postfix for apps and libs
-| VVDEC_ENABLE_LOCAL_BITSTREAM_DOWNLOAD | enable-local-bitstream-download | Off | set local bitstream download
+| VVDEC_ENABLE_BITSTREAM_DOWNLOAD | enable-bitstream-download | Off | download conformance bitstreams for testing
 
 Example using Makefile:  
 `make release verbose=1 disable-lto=1 toolchainfile=cmake/toolchains/x86_64-w64-mingw32-gcc-posix-ubuntu2004.cmake`
