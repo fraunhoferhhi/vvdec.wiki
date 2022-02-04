@@ -94,7 +94,7 @@ VVdeC can decode raw bitstreams created by any VVC standard compliant encoder, e
 
 ## Performance history
 
-![VVdeC performance over time](https://github.com/fraunhoferhhi/vvdec/wiki/data/version_history_220204.png)
+![VVdeC performance over time](https://github.com/fraunhoferhhi/vvdec/wiki/img/version_history_220204.png)
 
 _Figure 1: VVdeC encoder performance over time. The dates of the major releases are marked. The results are obtained by decoding the VTM-10.0 encoded JVET CTC test sequences at standard QPs. ClassA is a union of ClassA1 and ClassA2. The tests were performed on a Linux system running on a Xeon W-2155 @ 3.3 GHz CPU workstation, using 20 threads (default: all cores)._
 
