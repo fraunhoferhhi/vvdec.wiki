@@ -92,7 +92,7 @@ VVdeC can decode raw bitstreams created by any VVC standard compliant encoder, e
 * Browser (WASM) support through [Emscripten](https://emscripten.org/) compilation to [WebAssembly](https://webassembly.org/) 
 * Safari: WebKit does not support required WebAssembly features
 
-## Version history
+## Performance history
 
 ![VVdeC performance over time](https://github.com/fraunhoferhhi/vvdec/wiki/data/version_history_220204.png)
 
