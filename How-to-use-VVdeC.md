@@ -1,10 +1,11 @@
-To use the decoder, please download and build the repository as explained in the [Build](https://github.com/fraunhoferhhi/vvdec/wiki/Build) section.  
-This will build a library and an application.  
-The application can be used to decompress raw VVC bitstreams into y4m or raw YUV files.  
-Please see the help (`vvdecapp --help`) for more information.  
-For now, there is no player or external multimedia framework integration. Those are planned for the future.
+To use the decoder, please download and build the repository as explained in the [Build](https://github.com/fraunhoferhhi/vvdec/wiki/Build) section. This will build a library and an application.
+
+The application can be used to decompress raw VVC bitstreams into y4m or raw YUV files. Please see the help (`vvdecapp --help`) for more information. 
+
+Please refer to [[1]](#ref1) for instruction on how to include VVC support into standard open source software.
 
 # Standalone decoder application
+
 In addition to the C-library, the VVdeC project provides a sample application, which allows to decode raw VVC bitstreams into YUV4MPEG2(y4m) or raw YUV files (for 10-bit input, the output is yuv420p10le format in ffmpeg; for 8-bit input, the output is yuv420p).
 
 Table I: List of important decoder options. For full list please use the --help option.
@@ -166,7 +167,6 @@ au.delete();
 frameHandle.delete();
 ```
 
-
 # Known issues
 
 ## Single-threaded execution
@@ -174,3 +174,6 @@ frameHandle.delete();
 Problem: when starting the decoder with `--threads 1`, I notice that at times more than one core is utilized.
 
 Solution: because of the semantics of the `threads` parameter, a thread pool of size 1 is allocated. Use `--threads 0` not to allocate a thread-pool and execute the decoding in the main thread (possible since version v0.1.2.0).
+
+# References
+* <a name="ref1">[1]</a> A. Wieckowski, C. Lehmann, B. Bross, D. Marpe, T. Biatek, M. Raulet, and J. Le Feuvre, "A Complete End-To-End Open Source Toolchain for the Versatile Video Coding (VVC) Standard," 29th ACM International Conference on Multimedia (MM’21), 2021. doi: 10.1145/3474085.3478320  
