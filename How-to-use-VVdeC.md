@@ -2,7 +2,7 @@ To use the decoder, please download and build the repository as explained in the
 
 The application can be used to decompress raw VVC bitstreams into y4m or raw YUV files. Please see the help (`vvdecapp --help`) for more information. 
 
-Please refer to [[1]](#ref1) for instruction on how to include VVC support into standard open source software.
+Please refer to [[1]](#ref1) for instructions on how to include VVC support into standard open source software.
 
 # Standalone decoder application
 
