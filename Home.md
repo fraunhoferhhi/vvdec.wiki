@@ -92,11 +92,11 @@ VVdeC can decode raw bitstreams created by any VVC standard compliant encoder, e
 * Browser (WASM) support through [Emscripten](https://emscripten.org/) compilation to [WebAssembly](https://webassembly.org/) 
 * Safari: WebKit does not support required WebAssembly features
 
-## Performance (v0.1.0.0)
+## Version history
 
-In the following, the current performance of the first version of the VVdeC (v0.1.0.0) library is presented. Each point represents a decoding of a bitstream created with the [VTM-10.0](https://vcgit.hhi.fraunhofer.de/jvet/VVCSoftware_VTM) encoder using the JVET common test conditions, but for every second QP between 21 and 43. The wall-clock time used to calculate the frames per second was measured using the `time` utility.
+![VVdeC performance over time](https://github.com/fraunhoferhhi/vvdec/wiki/data/version_history_220204.png)
 
-[[img/VVdeC-0.1.0.0_FPSvsBitratevsThreads_v01.png|alt=VVdeC performance]]
+_Figure 1: VVdeC encoder performance over time. The dates of the major releases are marked. The results are obtained by decoding the VTM-10.0 encoded JVET CTC test sequences at standard QPs. ClassA is a union of ClassA1 and ClassA2. The tests were performed on a Linux system running on a Xeon W-2155 @ 3.3 GHz CPU workstation, using 20 threads (default: all cores)._
 
 ## White paper and Publications
 
