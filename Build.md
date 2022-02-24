@@ -91,8 +91,9 @@ Some of the major options for makefile or plain cmake can be found in the follow
 | CMAKE_VERBOSE_MAKEFILE     | verbose        | Off     | set cmake verbose mode
 | CMAKE_INSTALL_PREFIX       | install-prefix | -       | set install location
 | CMAKE_TOOLCHAIN_FILE       | toolchainfile  | -       | set special toolchain file (e.g. minGW)
-| VVDEC_ENABLE_LINK_TIME_OPT | disable-lto | LTO On  | use link time optimization
+| VVDEC_ENABLE_LINK_TIME_OPT | disable-lto | Off (LTO On)  | use link time optimization
 | VVDEC_OPT_TARGET_ARCH      | enable-arch | - | set architecture specific optimization
+| VVDEC_ENABLE_X86_SIMD      |             | On | enable optimzed SIMD code (also on non-x86 through SIMDe)
 | VVDEC_ENABLE_BUILD_TYPE_POSTFIX | enable-build-type-postfix | Off | set build type postfix for apps and libs
 | VVDEC_ENABLE_BITSTREAM_DOWNLOAD | enable-bitstream-download | Off | download conformance bitstreams for testing
 
@@ -104,6 +105,8 @@ Example using CMake:
 cmake -S . -B build/release-static -DCMAKE_VERBOSE_MAKEFILE=ON -DVVENC_ENABLE_LINK_TIME_OPT=OFF \
     -DCMAKE_TOOLCHAIN_FILE=cmake/toolchains/x86_64-w64-mingw32-gcc-posix-ubuntu2004.cmake -DCMAKE_BUILD_TYPE=Release
 ```
+
+If you are having trouble building or running VVdeC on architectures other than the [officially supported](https://github.com/fraunhoferhhi/vvdec/wiki#supported-architectures) ones, try setting `-DVVDEC_ENABLE_X86_SIMD=OFF`.
 
 # Testing
 
