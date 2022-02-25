@@ -1,5 +1,11 @@
 This sections shows all the changelog which includes records of major changes, new features and bug fixes. All White papers can also be found for each version.
 
+# v1.4
+* Support for ARM and Win32 architectures, reported to work on riscv and powerpc
+* Improved scheduling
+* Performance improvements
+* Refactoring and cleanups
+
 # v1.3
 * Improved tune-in behavior
 * 3x memory reduction
