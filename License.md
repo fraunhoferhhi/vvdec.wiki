@@ -2,7 +2,6 @@ Please see the file [https://github.com/fraunhoferhhi/vvdec/blob/master/LICENSE.
 
 For more information, please contact: vvc@hhi.fraunhofer.de
 
-**Copyright © 2018-2022 Fraunhofer-Gesellschaft zur Förderung der angewandten**
-**Forschung e.V.**
+**Copyright © 2018-2022 Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V. & The VVdeC Authors.**
 
 **All rights reserved.**
