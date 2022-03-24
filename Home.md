@@ -78,7 +78,7 @@ VVdeC can decode raw bitstreams created by any VVC standard compliant encoder, e
     <td>arm64</td>
     <td>:heavy_check_mark:</td>
     <td>aarch64</td>
-    <td>:black_square_button:</td>
+    <td>:heavy_check_mark:</td>
     <td>arm64</td>
     <td>:black_square_button:</td>
     <td>Safari</td>
