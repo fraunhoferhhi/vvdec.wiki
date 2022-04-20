@@ -1,5 +1,14 @@
 This sections shows all the changelog which includes records of major changes, new features and bug fixes. All White papers can also be found for each version.
 
+# v1.5
+* Changed to a standard Clear BSD-3 license
+* Added decoder reset functionality (API change)
+* Updated build to ease android development
+* Conformance bugfix to decoding slices using different ALF APS ids
+* Fixed an occasional critical race condition
+* Fixed many sanitizer problems
+* WASM testsuite
+
 # v1.4
 * Support for ARM and Win32 architectures, reported to work on riscv and powerpc
 * Improved scheduling
