@@ -108,8 +108,6 @@ For general referencing of VVdeC feel free to cite:
 
 Other publications can be found in the [Publications](https://github.com/fraunhoferhhi/vvdec/wiki/Publications) section.
 
-For up-to date information please see our white paper: [VVdeC whitepaper](https://github.com/fraunhoferhhi/vvdec/wiki/data/vvdec-v1.2.0-v1.pdf). White papers of previous versions can be found in the [Changelog](https://github.com/fraunhoferhhi/vvdec/wiki/Changelog) section.
-
 ## Contributing
 
 Feel free to contribute. To do so:
