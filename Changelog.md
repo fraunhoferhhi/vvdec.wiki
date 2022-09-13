@@ -1,5 +1,11 @@
 This sections shows all the changelog which includes records of major changes, new features and bug fixes. All White papers can also be found for each version.
 
+# v1.6
+
+* Added an allocator API to reduce copying to application buffers
+* Fixed VVC conformance (especially VPS handling, SbTMVP)
+* Improved build (reduced exported symbols, fixed Xcode build)
+
 # v1.5
 * Changed to a standard Clear BSD-3 license
 * Added decoder reset functionality (API change)
