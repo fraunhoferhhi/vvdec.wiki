@@ -6,6 +6,13 @@ This sections shows all the changelog which includes records of major changes, n
 * Fixed VVC conformance (especially VPS handling, SbTMVP)
 * Improved build (reduced exported symbols, fixed Xcode build)
 
+## Performance
+
+[[img/VVdeC-1.6.0_FPSvsBitratevsThreads_v01.png|alt=VVdeC performance]]
+
+_Figure 2: Performance of the VVdeC v1.6.0. Each point represents a decoding of a bitstream created with the [VTM-10.0](https://vcgit.hhi.fraunhofer.de/jvet/VVCSoftware_VTM) encoder using the JVET common test conditions, but for every second QP between 21 and 43. The wall-clock time used to calculate the frames per second was measured using the `time` utility._
+
+
 # v1.5
 * Changed to a standard Clear BSD-3 license
 * Added decoder reset functionality (API change)
