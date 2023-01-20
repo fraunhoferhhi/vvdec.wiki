@@ -42,7 +42,6 @@ To build the VVdeC decoder applications open a terminal and change into the proj
 
 * create dynamically linked release version and install to default system location '/usr/local'):  
 `sudo make install install-prefix=/usr/local`  
-`sudo make install-release-shared install-prefix=/usr/local`
 
 * clean all build files:  
 `make realclean`
