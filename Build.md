@@ -69,8 +69,8 @@ Feel free to change the commands to satisfy your needs
 
 After the configure step build the project:  
 
-* build release:  
-`cmake -B build -DCMAKE_BUILD_TYPE=Release`  
+* build release static:  
+`cmake --build build/release-static -j`  
 
 * install (locally):  
 `cmake -S . -B build -DCMAKE_BUILD_TYPE=Release`  
