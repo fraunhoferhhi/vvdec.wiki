@@ -8,7 +8,7 @@ Please see the [guide in VVenC wiki](https://github.com/fraunhoferhhi/vvenc/wiki
 
 _Obsolete: Please refer to [[1]](#ref1) for instructions on how to include VVC support into standard open source software._
 
-# Standalone decoder application
+# Standalone decoder application (deprecated)
 
 In addition to the C-library, the VVdeC project provides a sample application, which allows to decode raw VVC bitstreams into YUV4MPEG2(y4m) or raw YUV files (for 10-bit input, the output is yuv420p10le format in ffmpeg; for 8-bit input, the output is yuv420p).
 
