@@ -14,7 +14,7 @@ The following targets are supported: Windows (Visual Studio), Linux (gcc) and Ma
 In order to compile the software the following software is needed to build VVdeC:
 * CMake 3.13 or higher
 * Linux: gcc-5.0 or higher
-* MacOS: Xcode
+* MacOS: Xcode (for arm based devices(M1,m2) ninja build is needed)
 * Windows: Visual Studio 15 2017 or higher
 * Windows: gnuwin32 ( to provide make for Windows)
 
