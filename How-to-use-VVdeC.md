@@ -18,7 +18,7 @@ OPTION | DEFAULT | DESCRIPTION
 -------|---------|------------
 --help,-h             | - | Show help
 --bitstream,-b <str>  | - | Raw bitstream input file
---output,-o <str>     | - | The name of the raw yuv output file (yuv420p10le format)
+--output,-o <str>     | - | The name of the raw yuv output file (yuv420p10le format), use - to pipe output (e.g. -o -)
 --y4m                 | - | Force y4m output (for pipe output; auto enable for .y4m output file extension)
 --threads,-t <int>    | -1| Size of the threadpool allocated for decoding. Set to 0 for single-threaded execution and -1 to allocate one thread per core available
 --verbosity,-v <int>  | 3 | Verbosity level
