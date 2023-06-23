@@ -1,5 +1,12 @@
 This sections shows all the changelog which includes records of major changes, new features and bug fixes. All White papers can also be found for each version.
 
+# v2.0
+
+* Added initial error resilience
+* Removed `vvdecapp` from default installation
+* Improved logging
+* Minor efficiency improvements
+
 # v1.6
 
 * Added an allocator API to reduce copying to application buffers
