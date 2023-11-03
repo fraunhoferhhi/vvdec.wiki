@@ -10,14 +10,16 @@
 
 VVdeC, the Fraunhofer Versatile Video Decoder, is a fast software H.266/VVC decoder implementation supporting all features of the VVC Main10 profile.
 
+## Background
+
 In July 2020 the Joint Video Experts Team (JVET), a collaborative project of the ITU-T Video Coding
-Experts Group (VCEG) and ISO/IEC Moving Picture Experts Group (MPEG), has finalized a new video coding standard called Versatile Video Coding (VVC) <sup>[1](#ref1)</sup><sup>[2](#ref2)</sup>. VVC is the successor of the High Efficiency Video Coding (HEVC) standard <sup>[3](#ref3)</sup><sup>[4](#ref4)</sup> and has been published by ITU-T as H.266 and by ISO/IEC as MPEG-I Part 3 (ISO/IEC 23090-3). The new standard targets a 50% bit-rate reduction over HEVC at the same visual quality. In addition, VVC proves to be truly versatile by including tools for efficient coding of video content in emerging applications, e.g. high dynamic range (HDR), adaptive streaming, computer generated content as well as immersive applications like 360-degree video and augmented reality (AR).  
+Experts Group (VCEG) and ISO/IEC Moving Picture Experts Group (MPEG), has finalized a new video coding standard called Versatile Video Coding (VVC) <sup>[1](#ref1)</sup><sup>[2](#ref2)</sup>. VVC is the successor of the High Efficiency Video Coding (HEVC) standard <sup>[3](#ref3)</sup><sup>[4](#ref4)</sup> and has been published by ITU-T as H.266 and by ISO/IEC as MPEG-I Part 3 (ISO/IEC 23090-3). The new standard targets a 50% bit-rate reduction over HEVC at the same visual quality. In addition, VVC proves to be truly versatile by including tools for efficient coding of video content in emerging applications, e.g. high dynamic range (HDR), adaptive streaming, computer generated content as well as immersive applications like 360-degree video and augmented reality (AR).
+
+## Feature overview
 
 VVdeC development was initiated to provide a publicly available and fast VVC decoder implementation. The VVdeC software is based on VVC Test Model (VTM), with optimizations including software redesign to mitigate performance bottlenecks, extensive SIMD optimizations and extensive multi-threading support to exploit parallelization.  
 
-VVdeC can decode raw bitstreams created by any VVC standard compliant encoder, e.g. the VTM-14.0 reference software encoder or the Fraunhofer Versatile Video Encoder (VVenC) <sup>[6](#ref6)</sup>. More information on the decoder can be found in <sup>[7](#ref7)</sup>. VVdeC is a standalone core decoding library. To enable VVC in applications, a framework integration is required. For more information on available integrations and use cases please refer to <sup>[8](#ref8)</sup>.
-
-## Feature overview
+VVdeC can decode raw bitstreams created by any VVC standard compliant encoder, e.g. the VTM reference software encoder or the Fraunhofer Versatile Video Encoder (VVenC) <sup>[6](#ref6)</sup>. More information on the decoder can be found in <sup>[7](#ref7)</sup>. VVdeC is a standalone core decoding library. To enable VVC in applications, a framework integration is required. For more information on available integrations and use cases please refer to <sup>[8](#ref8)</sup>.
 
 **All features** of **VVC Main10** profile are supported by VVdeC.
 
