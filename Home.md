@@ -4,6 +4,8 @@
 
 # VVdeC, the Fraunhofer Versatile Video Decoder
 
+![VVdeC Logo](https://github.com/fraunhoferhhi/vvdec/wiki/img/VVdeC_RGB.png)
+
 ## Introduction
 
 In July 2020 the Joint Video Experts Team (JVET), a collaborative project of the ITU-T Video Coding
