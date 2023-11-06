@@ -4,7 +4,7 @@
 
 # VVdeC
 
-![VVdeC Logo](https://github.com/fraunhoferhhi/vvdec/wiki/img/VVdeC_RGB.png)
+![VVdeC Logo](https://github.com/fraunhoferhhi/vvdec/wiki/img/VVdeC_RGB_small.png)
 
 ## Introduction
 
