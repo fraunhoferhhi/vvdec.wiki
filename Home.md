@@ -19,7 +19,7 @@ Experts Group (VCEG) and ISO/IEC Moving Picture Experts Group (MPEG), has finali
 
 VVdeC development was initiated to provide a publicly available and fast VVC decoder implementation. The VVdeC software is based on VVC Test Model (VTM), with optimizations including software redesign to mitigate performance bottlenecks, extensive SIMD optimizations and extensive multi-threading support to exploit parallelization.  
 
-VVdeC can decode raw bitstreams created by any VVC standard compliant encoder, e.g. the VTM reference software encoder or the Fraunhofer Versatile Video Encoder (VVenC) <sup>[6](#ref6)</sup>. More information on the decoder can be found in <sup>[7](#ref7)</sup>. VVdeC is a standalone core decoding library. To enable VVC in applications, a framework integration is required. For more information on available integrations and use cases please refer to <sup>[8](#ref8)</sup>.
+VVdeC can decode raw bitstreams created by any VVC standard compliant encoder, e.g. the VTM reference software encoder or VVenC <sup>[6](#ref6)</sup>. More information on the decoder can be found in <sup>[7](#ref7)</sup>. VVdeC is a standalone core decoding library. To enable VVC in applications, a framework integration is required. For more information on available integrations and use cases please refer to <sup>[8](#ref8)</sup>.
 
 **All features** of **VVC Main10** profile are supported by VVdeC.
 
