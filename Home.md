@@ -66,11 +66,11 @@ VVdeC can decode raw bitstreams created by any VVC standard compliant encoder, e
     <td>armv7</td>
     <td>:black_square_button:</td>
     <td>armv7</td>
-    <td>:black_square_button:</td>
+    <td>:heavy_check_mark:</td>
     <td></td>
     <td></td>
     <td>armv7</td>
-    <td>:x:</td>
+    <td>:heavy_check_mark:</td>
     <td>armv7</td>
     <td>:black_square_button:</td>
     <td>Chrome</td>
