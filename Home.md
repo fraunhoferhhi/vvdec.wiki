@@ -108,7 +108,7 @@ _Figure 1: VVdeC encoder performance over time. The dates of the major releases 
 
 ## Publications
 
-For general referencing of VVdeC feel free to cite:
+For general referencing of VVdeC please cite:
 
 * A. Wieckowski el al., “**Towards a Live Software Decoder Implementation for the Upcoming Versatile Video Coding (VVC) Codec**,” IEEE International Conference on Image Processing (ICIP 2020), Virtual Conference, 2020.
 
