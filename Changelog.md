@@ -1,5 +1,12 @@
 This sections shows all the changelog which includes records of major changes, new features and bug fixes. All White papers can also be found for each version.
 
+# v2.1
+
+* initial native ARM SIMD implementation
+* reworked RPL management
+* finished CU=PU refactoring
+* fixed affine motion clipping with sub-pictures
+
 # v2.0
 
 * Added initial error resilience
