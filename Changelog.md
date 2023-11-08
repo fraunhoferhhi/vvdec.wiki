@@ -1,5 +1,17 @@
 This sections shows all the changelog which includes records of major changes, new features and bug fixes. All White papers can also be found for each version.
 
+# v2.1.2
+
+* fixed an out-of-bound read in RPR
+* improved exception handling in all external interface functions
+* minor fixes
+
+# v2.1.1
+
+* bugfixes (skipped RASLs, releasing internal Pictures)
+* clean RPR & simdFilter
+* improve makefile
+
 # v2.1
 
 * initial native ARM SIMD implementation
