@@ -12,7 +12,7 @@ As VVdeC is still faster and realtime capable this section describes how VVdeC c
 * Build [VVdeC](https://github.com/fraunhoferhhi/vvdec/wiki/Build#build-using-makefile) shared and install into a system path, e.g.:  
 `sudo make install install-prefix=/usr/local`  
 
-2. Clone FFmpeg and to into the downloaded folder  
+2. Clone FFmpeg and go into the downloaded folder  
 * `git clone https://git.ffmpeg.org/ffmpeg.git ffmpeg`
 * `cd ffmpeg`
 3. Checkout the master
