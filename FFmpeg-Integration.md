@@ -132,7 +132,8 @@ As a depending repository may fail to build or is not compatible with the ffmpeg
 `--disable-doc`
 
 ### libplacebo
-* workaround: disable in file `build/ffmpeg_options.txt` by comment line `#--enable-libplacebo` or setting  
+* workaround: disable in file `build/ffmpeg_options.txt` by comment line  
+`#--enable-libplacebo` or set  
 `--disable-libplacebo`
 
 ### set specific revisions
@@ -165,23 +166,23 @@ Per default the FFmpeg VVC decoder is used. To run VVdeC it must be specified:
 `ffmpeg -c:v libvvdec -i input.mp4 -strict -1 output.y4m`  
 
 ## Extract RAW ES from mp4:  
-`ffmpeg -i input.mp4 -an -vcodec copy -bsf h266_mp4toannexb output.266`
+`ffmpeg -i input.mp4 -an -vcodec copy -bsf vvc_mp4toannexb output.266`
 
 ## Measure performance
-ffmpeg -c:v libvvdec -benchmark -i input.mp4 -f null NULL
+`ffmpeg -c:v libvvdec -benchmark -i input.mp4 -f null NULL`
 
 ## Playback
-[ffplay](https://ffmpeg.org/ffplay.html) is part of ffmpeg and can be used to playback VVC streams.
-Following file formats are supported and can be played with ffplay:
+[ffplay](https://ffmpeg.org/ffplay.html) is part of ffmpeg and can be used to playback VVC streams.  
+Following file formats are supported and can be played with ffplay:  
 * RAW elementary streams (.266, .vvc)
 * ISO base media file format (.mp4, .mpd)
 * MPEG transport streams (.ts)
 
 Per default the FFmpeg VVC decoder is used.  
-To use VVdeC it must be specified in the ffplay call:
+To use VVdeC it must be specified in the ffplay call:  
 `ffplay -codec:v:1 libvvdec input`
 
-### general usage of ffplay 
+### general usage of ffplay  
 `ffplay input`  
 To use VVdeC use:  
 `ffplay -codec:v:1 libvvdec input`  
@@ -194,7 +195,7 @@ To toggle between different tracks during playback use `v`
 A variety of transport streams and dash streams according to the DVB specification can be found at:  
 https://dvb.org/specifications/verification-validation/vvc-test-content/
 
-All test bitstreams from JVET can be found at:
+All test bitstreams from JVET can be found at:  
 https://www.itu.int/wftp3/av-arch/jvet-site/bitstream_exchange/VVC/draft_conformance/draft6/
 
 # Disclaimer
