@@ -17,7 +17,7 @@ As VVdeC is still faster and realtime capable this section describes how VVdeC c
 * `cd ffmpeg`
 3. Checkout the master
 4. Download and patch with the latest VVdeC Patch from the FFmpeg patchwork:
-   * `wget -O libvvdec.patch https://patchwork.ffmpeg.org/series/11760/mbox/`  
+   * `wget -O libvvdec.patch https://patchwork.ffmpeg.org/project/ffmpeg/patch/20240514150936.39657-3-chris10317h5@gmail.com/mbox/`  
    * `git apply --check libvvdec.patch`  
    * `git apply libvvdec.patch`  
 
