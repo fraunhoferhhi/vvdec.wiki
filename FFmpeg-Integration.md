@@ -7,6 +7,7 @@ As VVdeC is still faster and realtime capable this section describes how VVdeC c
 * To patch FFmpeg for VVdeC support follow the guide depending on your operating system.
 
 # Linux
+The following procedure to patch FFmpeg with VVdeC support is tested with FFmpeg revision 41190da9e1 (June 22th 2024). 
 
 1. Build and install VVdeC where it can be found by pkg-config
 * Build [VVdeC](https://github.com/fraunhoferhhi/vvdec/wiki/Build#build-using-makefile) shared and install into a system path, e.g.:  
