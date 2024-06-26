@@ -18,17 +18,40 @@ As VVdeC is still faster and realtime capable this section describes how VVdeC c
 3. Checkout the master
 4. Download and patch with the latest VVdeC Patch from the FFmpeg patchwork:
    * `wget -O libvvdec.patch https://patchwork.ffmpeg.org/project/ffmpeg/patch/20240514150936.39657-3-chris10317h5@gmail.com/mbox/`  
-   * `git apply --check libvvdec.patch`  
-   * `git apply libvvdec.patch`  
+5. Patch with the latest VVdeC Patch from the FFmpeg patchwork  
+   As the patch can not be applied as the file ``configure`` changed, it have to be patched manually
+   * `git apply --check libvvdec.patch  --exclude=configure`  
+   * `git apply libvvdec.patch  --exclude=configure`  
+   
+   Patch the file ``configure`` manually:
+   1. Open file configure  
+   2. Search for line:  
+      ``--enable-libvvenc        enable H.266/VVC encoding via vvenc [no]``    
+      Insert into next line:  
+      ``--enable-libvvdec        enable H.266/VVC decoding via vvdec [no]``  
+   3. Search for line: ``EXTERNAL_LIBRARY_LIST=``  
+      Search in that block line  
+      ``vvenc``  
+      Insert into next line:  
+      ``libvvdec``  
+   4. Search for line: 
+      ``libvvenc_encoder_deps="libvvenc"``    
+      Insert into next lines:  
+      ``libvvenc_encoder_deps="libvvenc"``  
+      ``libvvdec_decoder_select="vvc_mp4toannexb_bsf"``  
+   5. Search for line:  
+      ``enabled libvvenc          && require_pkg_config libvvenc "libvvenc >= 1.6.1" "vvenc/vvenc.h" vvenc_get_version``  
+      Insert into next line:  
+      ``enabled libvvdec          && require_pkg_config libvvdec "libvvdec >= 1.6.0" "vvdec/vvdec.h" vvdec_get_version``  
 
-  
-5. Configure and build FFmpeg  
+
+6. Configure and build FFmpeg  
 * `./configure  --enable-pthreads --enable-pic --enable-shared --enable-rpath --arch=amd64 --enable-demuxer=dash --enable-libxml2 --enable-libvvdec` 
-  * Add more options to your configure command to enable all needed tools and codecs (e.g. `--enable-libvvenc`)  
+* Add more options to your configure command to enable all needed tools and codecs (e.g. `--enable-libvvenc`)  
 * `make`   (use `make -j` to compile multi-threaded)
-6. Install ffmpeg (optional step)  
+7. Install ffmpeg (optional step)  
 * `sudo make install`   
-7. Check if FFmpeg supports VVC  
+8. Check if FFmpeg supports VVC  
 `ffmpeg -hide_banner -codecs | grep vvc`  
 `DEV.L. vvc                  H.266 / VVC (Versatile Video Coding) (decoders: libvvdec ) (encoders: libvvenc )`   
 
