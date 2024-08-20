@@ -20,7 +20,8 @@ The following procedure to patch FFmpeg with VVdeC support is tested with FFmpeg
 4. Download and patch with the latest VVdeC Patch from the FFmpeg patchwork:
    * `wget -O libvvdec.patch https://patchwork.ffmpeg.org/project/ffmpeg/patch/20240514150936.39657-3-chris10317h5@gmail.com/mbox/`  
 5. Patch with the latest VVdeC Patch from the FFmpeg patchwork  
-   As the patch can not be applied as the file ``configure`` changed, it can only be patched partly. One line have have to be patched manually
+   As the file ``configure`` changed the patch can not be applied anymore and have to be be patched partly.  
+   One line have have to be patched manually
    * `patch -p 1 < libvvdec.patch`  
    
    Patch the file ``configure`` manually:
@@ -32,6 +33,7 @@ The following procedure to patch FFmpeg with VVdeC support is tested with FFmpeg
 
 
 6. Configure and build FFmpeg  
+* add '--enable-libvvdec' in the configure step to enable VVdeC as VVC decoder. For instance:  
 * `./configure  --enable-pthreads --enable-pic --enable-shared --enable-rpath --arch=amd64 --enable-demuxer=dash --enable-libxml2 --enable-libvvdec` 
 * Add more options to your configure command to enable all needed tools and codecs (e.g. `--enable-libvvenc`)  
 * `make`   (use `make -j` to compile multi-threaded)
