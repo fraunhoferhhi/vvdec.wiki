@@ -23,14 +23,18 @@ The following procedure to patch FFmpeg with VVdeC support is tested with FFmpeg
    As the file ``configure`` changed the patch can not be applied anymore and have to be be patched partly.  
    One line have have to be patched manually
    * `patch -p 1 < libvvdec.patch`  
-   
-   Patch the file ``configure`` manually:
+   * The command will apply the patch and print an error like:  
+`1 out of 4 hunks FAILED -- saving rejects to file configure.rej`  
+`patching file libavcodec/Makefile`  
+`patching file libavcodec/allcodecs.c`  
+`patching file libavcodec/libvvdec.c`  
+
+   As The file ``configure`` could not be patched it have to be patched manually:
    1. Open file configure   
    2. Search for line:  
       ``enabled libvvenc          && require_pkg_config libvvenc "libvvenc >= 1.6.1" "vvenc/vvenc.h" vvenc_get_version``  
       Insert into next line:  
       ``enabled libvvdec          && require_pkg_config libvvdec "libvvdec >= 1.6.0" "vvdec/vvdec.h" vvdec_get_version``  
-
 
 6. Configure and build FFmpeg  
 * add '--enable-libvvdec' in the configure step to enable VVdeC as VVC decoder. For instance:  
