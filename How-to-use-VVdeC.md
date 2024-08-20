@@ -10,58 +10,57 @@ _Obsolete: Please refer to [[1]](#ref1) for instructions on how to include VVC s
 
 # Build MPV-Android with VVC support
 
-## Quick build using a rather old VVC FFmpeg integration
-
 - Install build prerequisites (debian/ubuntu)
   ```
-  sudo apt-get install default-jdk-headless wget
+  sudo apt-get install default-jdk-headless wget patch
   ```
-- Get the MPV-Android source with patched buildscripts
+- Get the MPV-Android source and apply the patch to enable the VVdeC integration
   ```
-  git clone https://github.com/tbiat/mpv-android
-  cd mpv-android/buildscripts/
-  git checkout vvdec
+  git clone https://github.com/mpv-android/mpv-android
+  wget https://raw.githubusercontent.com/wiki/fraunhoferhhi/vvdec/data/patch/mpv-android-2024-06-05_vvdec-integration.patch -O mpv-android-2024-06-05_vvdec-integration.patch
+  cd mpv-android
+  patch -f -p 1 <../mpv-android-2024-06-05_vvdec-integration.patch
   ```
-- The build scripts try to install the latest version of Meson system wide using `pip`. This is not allowed in recent python versions (at least on debian), so we setup a virtual environment, and patch the scripts accordingly. You can skip this step if you have a recent version of Meson installed already.
+  If the previous `patch` command did not succeed try:
+  ```
+  git clean -fd
+  git reset --hard
+  git checkout 2024-06-05
+  patch -p 1 <../mpv-android-2024-06-05_vvdec-integration.patch
+  ```
+- Go to the buildscripts directory:
+  ```
+  cd buildscripts
+  ```
+- The build scripts try to install the latest version of Meson system wide using `pip`. This is not allowed in recent python versions (at least on debian), so we setup a virtual environment.
   ```
   sudo apt-get install python3-venv
   python3 -m venv venv
   . ./venv/bin/activate
-  sed 's/sudo pip/pip/' -i include/download-sdk.sh
   ```
 - Download all remaining dependencies and Android SDK & NDK
   ```
   ./download.sh
   ```
-  > [!NOTE]
-  > **Recommended:** replace the FFmpeg sources as explained [here](#note-about-old-version-of-the-ffmpeg-vvc-patchset)
-
-- We need to disable python support in the libxml build
-  ```
-  sed 's/--disable-require-system-font-provider/\0 --without-python/' -i scripts/libxml2.sh
-  ```
-- Switch the MPV-Android build to use Meson
-  ```
-  git fetch https://github.com/mpv-android/mpv-android.git
-  git cherry-pick f7d284fcb
-  ```
 - Start the actual build. This builds MPV-Android for arm64 only.
   ```
-  ./buildall.sh
+  ./buildall.sh --arch arm64
   ```
-  - to add further architectures to the generated APK (e.g. x86_64), call the build script again like this:
+  - If the previous step fails, with a message about missing armv7l architecture binaries, run the following to build the missing libraries:
+    ```
+    ./buildall.sh
+    ```
+  - to add further architectures to the generated universal APK (e.g. x86_64), call the build script again like this:
     ```
     ./buildall.sh --arch x86_64
     ```
-
-
-## Note about old version of the FFmpeg VVC patchset
-These instructions use a rather old version of the patches integrating VVdeC into FFmpeg.
-
-The MPV-Android build scripts described here download the FFmpeg sources to `mpv-android/buildscripts/deps/ffmpeg/`. You can simply replace these FFmpeg sources after the download step with a more recent patched version.
-
-The VVenC wiki explains how to apply the latest VVC patchset for FFmpeg: (steps 1.-4. only, don't build anything)\
-https://github.com/fraunhoferhhi/vvenc/wiki/FFmpeg-Integration#linux
+- Install the compiled APK:
+  ```
+  adb install ../app/build/outputs/apk/default/debug/app-default-arm64-v8a-debug.apk
+  # or
+  adb install ../app/build/outputs/apk/default/debug/app-default-universal-debug.apk
+  ```
+For further information see `buildscripts/README.md` in the mpv-android repository.
 
 # Standalone decoder application (deprecated)
 
