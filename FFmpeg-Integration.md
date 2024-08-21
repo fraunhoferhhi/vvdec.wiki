@@ -103,9 +103,9 @@ fi
 * Save and close the file `media-autobuild_suite/build/media-suite_compile.sh`
 * Open the file `media-autobuild_suite/media-autobuild_suite.bat` in your favorite Editor
 * Search for the line:  
-    `libdav1d libaom --disable-debug libfdk-aac`
+    `libglslang vulkan libdavs2 libxavs2 libuavs3d libplacebo libjxl libvvenc`
 * Change the line to:  
-    `libdav1d libaom --disable-debug libfdk-aac libvvdec`
+    libglslang vulkan libdavs2 libxavs2 libuavs3d libplacebo libjxl libvvenc libvvdec`
 * Save and close the file `media-autobuild_suite/media-autobuild_suite.bat`
 
 3. Open the Windows PowerShell and run:  
