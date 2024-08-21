@@ -19,10 +19,10 @@ The following procedure to patch FFmpeg with VVdeC support is tested with FFmpeg
 3. Checkout the master
 4. Download the [libvvdec patch](https://raw.githubusercontent.com/wiki/fraunhoferhhi/vvdec/data/patch/v6-0001-avcodec-add-external-dec-libvvdec-for-H266-VVC.patch).  
 (Attention: the latest official [libvvdec patchset from FFmpeg patchwork](https://patchwork.ffmpeg.org/project/ffmpeg/patch/20240514150936.39657-3-chris10317h5@gmail.com/mbox/) can not be applied anymore since the file ``configure`` changed in the ffmpeg master. The new provided patch is aligned to the current ffmpeg master):  
-   * `wget -O libvvdec.patch https://raw.githubusercontent.com/wiki/fraunhoferhhi/vvdec/data/patch/v6-0001-avcodec-add-external-dec-libvvdec-for-H266-VVC.patch
+* `wget -O libvvdec.patch https://raw.githubusercontent.com/wiki/fraunhoferhhi/vvdec/data/patch/v6-0001-avcodec-add-external-dec-libvvdec-for-H266-VVC.patch
 `  
 5. Patch with the latest VVdeC Patch from the FFmpeg patchwork  
-   * `patch -p 1 < libvvdec.patch`  
+* `patch -p 1 < libvvdec.patch`  
 6. Configure and build FFmpeg  
 * add '--enable-libvvdec' in the configure step to enable VVdeC as VVC decoder. For instance:  
 * `./configure  --enable-pthreads --enable-pic --enable-shared --enable-rpath --arch=amd64 --enable-demuxer=dash --enable-libxml2 --enable-libvvdec` 
