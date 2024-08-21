@@ -109,9 +109,8 @@ do_changeFFmpegConfig "$license"
 * Go into next line and insert the following code to apply the patchset:  
 ```sh
 if [[ $bits = 64bit ]] && enabled_any libvvdec; then
-	  do_patch "https://raw.githubusercontent.com/wiki/fraunhoferhhi/vvdec/data/patch/v6-0001-avcodec-add-external-dec-libvvdec-for-H266-VVC.patch
-" am  ||
-          do_removeOptions "--enable-libvvdec"
+  do_patch "https://raw.githubusercontent.com/wiki/fraunhoferhhi/vvdec/data/patch/v6-0001-avcodec-add-external-dec-libvvdec-for-H266-VVC.patch" am  ||
+      do_removeOptions "--enable-libvvdec"
 fi
 ```
 * Save and close the file `media-autobuild_suite/build/media-suite_compile.sh`
