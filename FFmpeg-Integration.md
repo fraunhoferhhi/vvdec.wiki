@@ -78,7 +78,8 @@ Alternatively install via Homebrew: `brew install vvdec`
 # Windows
 
 As building FFmpeg for Windows can be tricky, we recommend the [Media Autobuild Suite](https://github.com/m-ab-s/media-autobuild_suite).  
-VVdeC is already part of the suite and must be enabled during the script setup to get VVC support in FFmpeg.
+VVdeC is already part of the suite and must be enabled during the script setup to get VVC support in FFmpeg.  
+To add VVdeC into FFmpeg a [libvvdec patch](https://raw.githubusercontent.com/wiki/fraunhoferhhi/vvdec/data/patch/v6-0001-avcodec-add-external-dec-libvvdec-for-H266-VVC.patch) is provided, that is based on the latest official [libvvdec patchset ](https://patchwork.ffmpeg.org/project/ffmpeg/patch/20240514150936.39657-3-chris10317h5@gmail.com/mbox/) from Thomas Siedel/Christian Bartnik, since the official patch cannot be applied to the FFmpeg master anymore.
 
 Follow the guide given in the Media Autobuild Suite to build FFmpeg.
 
@@ -108,7 +109,8 @@ do_changeFFmpegConfig "$license"
 * Go into next line and insert the following code to apply the patchset:  
 ```sh
 if [[ $bits = 64bit ]] && enabled_any libvvdec; then
-	  do_patch "https://patchwork.ffmpeg.org/project/ffmpeg/patch/20240514150936.39657-3-chris10317h5@gmail.com/mbox/" am  ||
+	  do_patch "https://raw.githubusercontent.com/wiki/fraunhoferhhi/vvdec/data/patch/v6-0001-avcodec-add-external-dec-libvvdec-for-H266-VVC.patch
+" am  ||
           do_removeOptions "--enable-libvvdec"
 fi
 ```
