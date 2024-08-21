@@ -17,25 +17,12 @@ The following procedure to patch FFmpeg with VVdeC support is tested with FFmpeg
 * `git clone https://git.ffmpeg.org/ffmpeg.git ffmpeg`
 * `cd ffmpeg`
 3. Checkout the master
-4. Download and patch with the latest VVdeC Patch from the FFmpeg patchwork:
-   * `wget -O libvvdec.patch https://patchwork.ffmpeg.org/project/ffmpeg/patch/20240514150936.39657-3-chris10317h5@gmail.com/mbox/`  
+4. Download the [libvvdec patch](https://raw.githubusercontent.com/wiki/fraunhoferhhi/vvdec/data/patch/v6-0001-avcodec-add-external-dec-libvvdec-for-H266-VVC.patch).  
+(Attention: the latest official [libvvdec patchset from FFmpeg patchwork](https://patchwork.ffmpeg.org/project/ffmpeg/patch/20240514150936.39657-3-chris10317h5@gmail.com/mbox/) can not be applied anymore since the file ``configure`` changed in the ffmpeg master. The new provided patch is aligned to the current ffmpeg master):  
+   * `wget -O libvvdec.patch https://raw.githubusercontent.com/wiki/fraunhoferhhi/vvdec/data/patch/v6-0001-avcodec-add-external-dec-libvvdec-for-H266-VVC.patch
+`  
 5. Patch with the latest VVdeC Patch from the FFmpeg patchwork  
-   As the file ``configure`` changed the patch can not be applied anymore and have to be be patched partly.  
-   One line have have to be patched manually
    * `patch -p 1 < libvvdec.patch`  
-   * The command will apply the patch and print an error like:  
-`1 out of 4 hunks FAILED -- saving rejects to file configure.rej`  
-`patching file libavcodec/Makefile`  
-`patching file libavcodec/allcodecs.c`  
-`patching file libavcodec/libvvdec.c`  
-
-   As The file ``configure`` could not be patched it have to be patched manually:
-   1. Open file configure   
-   2. Search for line:  
-      ``enabled libvvenc          && require_pkg_config libvvenc "libvvenc >= 1.6.1" "vvenc/vvenc.h" vvenc_get_version``  
-      Insert into next line:  
-      ``enabled libvvdec          && require_pkg_config libvvdec "libvvdec >= 1.6.0" "vvdec/vvdec.h" vvdec_get_version``  
-
 6. Configure and build FFmpeg  
 * add '--enable-libvvdec' in the configure step to enable VVdeC as VVC decoder. For instance:  
 * `./configure  --enable-pthreads --enable-pic --enable-shared --enable-rpath --arch=amd64 --enable-demuxer=dash --enable-libxml2 --enable-libvvdec` 
