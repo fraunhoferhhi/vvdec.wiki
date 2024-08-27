@@ -64,54 +64,19 @@ Alternatively install via Homebrew: `brew install vvdec`
 
 # Windows
 
-As building FFmpeg for Windows can be tricky, we recommend the [Media Autobuild Suite](https://github.com/m-ab-s/media-autobuild_suite).  
-VVdeC is already part of the suite and must be enabled during the script setup to get VVC support in FFmpeg.  
+As building FFmpeg for Windows can be tricky, we recommend the [Media Autobuild Suite](https://github.com/m-ab-s/media-autobuild_suite) (m-ab-s).  
+VVdeC (as well as VVenC) is already part of the suite and must be enabled during the script setup to get VVC support in FFmpeg.  
 To add VVdeC into FFmpeg a [libvvdec patch](https://raw.githubusercontent.com/wiki/fraunhoferhhi/vvdec/data/patch/v6-0001-avcodec-add-external-dec-libvvdec-for-H266-VVC.patch) is provided, that is based on the latest official [libvvdec patchset ](https://patchwork.ffmpeg.org/project/ffmpeg/patch/20240514150936.39657-3-chris10317h5@gmail.com/mbox/) from Thomas Siedel/Christian Bartnik, since the official patch cannot be applied to the FFmpeg master anymore.
+This patch already has been integrated into the the m-ab-s suite which means as soon as VVdeC is enabled in the options, it will be build automatically and added into FFmpeg.
 
 Follow the guide given in the Media Autobuild Suite to build FFmpeg.
 
-1. Clone the media-autobuild_suite  
+1. Clone the media-autobuild_suite from the command line  
 * `git clone https://github.com/m-ab-s/media-autobuild_suite`  
+2. Open the Windows PowerShell, go into cloned directory and start the suite:  
 * `cd media-autobuild_suite`  
-2. Patch media-autobuild_suite to enable ffmpeg with vvc support  
-*  Open the file `media-autobuild_suite/build/media-suite_compile.sh` in your favorite Editor
-```
-* Search for line `lib/cmake/vvdec/vvdecConfig.cmake)`:
-```sh
-if [[ $bits = 64bit && $vvdec= y ]] &&
-     do_vcs "$SOURCE_REPO_LIBVVDEC"; then
- # vvdecimplementation
-fi
-```
-*  change the line `fi` to following code:
-```sh
-else
-    pc_exists libvvdec || do_removeOption "--enable-libvvdec"
-fi
-```
-* Search for line `do_changeFFmpegConfig`:  
-```sh
-do_changeFFmpegConfig "$license"
-```
-* Go into next line and insert the following code to apply the patchset:  
-```sh
-if [[ $bits = 64bit ]] && enabled_any libvvdec; then
-  do_patch "https://raw.githubusercontent.com/wiki/fraunhoferhhi/vvdec/data/patch/v6-0001-avcodec-add-external-dec-libvvdec-for-H266-VVC.patch" am  ||
-      do_removeOptions "--enable-libvvdec"
-fi
-```
-* Save and close the file `media-autobuild_suite/build/media-suite_compile.sh`
-* Open the file `media-autobuild_suite/media-autobuild_suite.bat` in your favorite Editor
-* Search for the line:  
-    `libglslang vulkan libdavs2 libxavs2 libuavs3d libplacebo libjxl libvvenc`
-* Change the line to:  
-    libglslang vulkan libdavs2 libxavs2 libuavs3d libplacebo libjxl libvvenc libvvdec`
-* Save and close the file `media-autobuild_suite/media-autobuild_suite.bat`
-
-3. Open the Windows PowerShell and run:  
-`media-autobuild_suite.bat`
-
-4. Follow the instructions given by the script and enable VVdeC when asked  
+* `media-autobuild_suite.bat`
+3. Follow the instructions given by the script and enable VVdeC when asked  
 
 ## Troubleshooting: Media Autobuild Suite
 
