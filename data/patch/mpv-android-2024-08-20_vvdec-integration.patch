@@ -15,7 +15,7 @@ index 487762c..d4c1496 100644
  LOCAL_MODULE := libswresample
  LOCAL_SRC_FILES := $(PREFIX)/lib/$(LOCAL_MODULE).so
 diff --git a/buildscripts/include/depinfo.sh b/buildscripts/include/depinfo.sh
-index 3779abe..389fed9 100755
+index a228745..81f7f98 100755
 --- a/buildscripts/include/depinfo.sh
 +++ b/buildscripts/include/depinfo.sh
 @@ -22,7 +22,8 @@ v_mbedtls=3.5.2
@@ -29,7 +29,7 @@ index 3779abe..389fed9 100755
  dep_fribidi=()
  dep_harfbuzz=()
 diff --git a/buildscripts/include/download-deps.sh b/buildscripts/include/download-deps.sh
-index 1b03e80..a3bee5f 100755
+index 1b03e80..53e15f8 100755
 --- a/buildscripts/include/download-deps.sh
 +++ b/buildscripts/include/download-deps.sh
 @@ -17,10 +17,16 @@ fi
@@ -44,8 +44,8 @@ index 1b03e80..a3bee5f 100755
  	git clone https://github.com/FFmpeg/FFmpeg ffmpeg
  	[ $TRAVIS -eq 1 ] && ( cd ffmpeg; git checkout $v_travis_ffmpeg )
 +
-+    $WGET https://raw.githubusercontent.com/wiki/fraunhoferhhi/vvdec/data/patch/v6-0001-avcodec-add-external-dec-libvvdec-for-H266-VVC.patch -O - | \
-+        patch -d ffmpeg -p1
++	$WGET https://raw.githubusercontent.com/wiki/fraunhoferhhi/vvdec/data/patch/v6-0001-avcodec-add-external-dec-libvvdec-for-H266-VVC.patch -O - | \
++		patch -d ffmpeg -p1
  fi
  
  # freetype2

@@ -17,16 +17,16 @@ _Obsolete: Please refer to [[1]](#ref1) for instructions on how to include VVC s
 - Get the MPV-Android source and apply the patch to enable the VVdeC integration
   ```
   git clone https://github.com/mpv-android/mpv-android
-  wget https://raw.githubusercontent.com/wiki/fraunhoferhhi/vvdec/data/patch/mpv-android-2024-06-05_vvdec-integration.patch -O mpv-android-2024-06-05_vvdec-integration.patch
+  wget https://raw.githubusercontent.com/wiki/fraunhoferhhi/vvdec/data/patch/mpv-android-2024-08-20_vvdec-integration.patch -O mpv-android-2024-08-20_vvdec-integration.patch
   cd mpv-android
-  patch -f -p 1 <../mpv-android-2024-06-05_vvdec-integration.patch
+  patch -f -p 1 <../mpv-android-2024-08-20_vvdec-integration.patch
   ```
   If the previous `patch` command did not succeed try:
   ```
   git clean -fd
   git reset --hard
-  git checkout 2024-06-05
-  patch -p 1 <../mpv-android-2024-06-05_vvdec-integration.patch
+  git checkout 2024-08-20
+  patch -p 1 <../mpv-android-2024-08-20_vvdec-integration.patch
   ```
 - Go to the buildscripts directory:
   ```
