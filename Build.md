@@ -104,6 +104,7 @@ Some of the major options for makefile or plain cmake can be found in the follow
 | VVDEC_ENABLE_X86_SIMD      |             | On | enable optimzed SIMD code (also on non-x86 through SIMDe)
 | VVDEC_ENABLE_BUILD_TYPE_POSTFIX | enable-build-type-postfix | Off | set build type postfix for apps and libs
 | VVDEC_ENABLE_BITSTREAM_DOWNLOAD | enable-bitstream-download | Off | download conformance bitstreams for testing
+| VVDEC_ENABLE_WERROR | enable-werror | On | instructs the build process to fail if any warning are encountered
 
 Example using Makefile:  
 `make release verbose=1 disable-lto=1 toolchainfile=cmake/toolchains/x86_64-w64-mingw32-gcc-posix-ubuntu2004.cmake`
