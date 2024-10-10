@@ -21,7 +21,7 @@ git restore update
 ./update
 ```
 
-- patch ffmpeg as described in [FFmpeg](https://github.com/fraunhoferhhi/vvdec/wiki/FFmpeg-Integration)
+- patch ffmpeg as described in secion [Integration in FFmpeg](https://github.com/fraunhoferhhi/vvdec/wiki/Integration-in-FFmpeg)
 ```
 cd ffmpeg
 wget -O libvvdec.patch https://raw.githubusercontent.com/wiki/fraunhoferhhi/vvdec/data/patch/v6-0001-avcodec-add-external-dec-libvvdec-for-H266-VVC.patch
