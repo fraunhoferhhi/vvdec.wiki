@@ -1,4 +1,4 @@
-| [Build](https://github.com/fraunhoferhhi/vvdec/wiki/Build) | [Usage](https://github.com/fraunhoferhhi/vvdec/wiki/How-to-use-VVdeC) | [FFmpeg](https://github.com/fraunhoferhhi/vvdec/wiki/Integration-in_FFmpeg) , [MPV](https://github.com/fraunhoferhhi/vvdec/wiki/Integration-in_MPV) |
+| [Build](https://github.com/fraunhoferhhi/vvdec/wiki/Build) | [Usage](https://github.com/fraunhoferhhi/vvdec/wiki/How-to-use-VVdeC) | [FFmpeg](https://github.com/fraunhoferhhi/vvdec/wiki/Integration-in-FFmpeg) , [MPV](https://github.com/fraunhoferhhi/vvdec/wiki/Integration-in-MPV) |
 | --- | --- | --- |
 | <div align="left">Compiling, installing and developing for VVdeC</div> | <div align="left">Using VVdeC</div> | <div align="left">Integration in frameworks and applications </div>
 
