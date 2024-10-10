@@ -1,6 +1,6 @@
-| [Build](https://github.com/fraunhoferhhi/vvdec/wiki/Build) | [Usage](https://github.com/fraunhoferhhi/vvdec/wiki/How-to-use-VVdeC) |
-| --- | --- |
-| <div align="left">Compiling, installing and developing for VVdeC</div> | <div align="left">Using VVdeC</div>
+| [Build](https://github.com/fraunhoferhhi/vvdec/wiki/Build) | [Usage](https://github.com/fraunhoferhhi/vvdec/wiki/How-to-use-VVdeC) | [Integration](https://github.com/fraunhoferhhi/vvdec/wiki/Integration) |
+| --- | --- | --- |
+| <div align="left">Compiling, installing and developing for VVdeC</div> | <div align="left">Using VVdeC</div> | <div align="left">Library integration into frameworks and applications </div>
 
 # VVdeC
 
@@ -95,7 +95,7 @@ VVdeC can decode raw bitstreams created by any VVC standard compliant encoder, e
 :heavy_check_mark: tested and works :black_square_button: needs testing (might already work) :x: does not work
 
 * Support for armv7, aarch64, and arm64 by using [SIMD everywhere](https://github.com/simd-everywhere)  
-* Browser (WASM) support through [Emscripten](https://emscripten.org/) compilation to [WebAssembly](https://webassembly.org/) 
+* Browser (WASM) support through [Emscripten](https://emscripten.org/) compilation to [WebAssembly](https://webassembly.org/)
 * Safari: WebKit does not support required WebAssembly features
 
 The decoder has also been externally tested and reported to work on alternative systems and architectures. This includes FreeBSD with architectures mentioned above as well as powerpc, powerpc64(le) and riscv64 architectures. Those are not officially supported though, because of the lack of appropriate hardware for testing.
@@ -135,7 +135,7 @@ Circuits and Systems for Video Technology, 2021, doi: 10.1109/TCSVT.2021.3101953
 
 * <a name="ref5">[5]</a> VTM software repository, version VTM-10.0. Available online: https://vcgit.hhi.fraunhofer.de/jvet/VVCSoftware_VTM
 
-* <a name="ref6">[6]</a> VVenC software repository. Available online: https://github.com/fraunhoferhhi/vvenc 
+* <a name="ref6">[6]</a> VVenC software repository. Available online: https://github.com/fraunhoferhhi/vvenc
 
 * <a name="ref7">[7]</a> A. Wieckowski el al., “Towards a Live Software Decoder Implementation for the
 Upcoming Versatile Video Coding (VVC) Codec,” IEEE International Conference on Image Processing (ICIP 2020), Virtual Conference, 2020.
@@ -148,4 +148,3 @@ Team (JVET), Jan. 2021.
 
 * <a name="ref10">[10]</a> F. Bossen, J. Boyce, X. Li, V. Seregin, and K. Suehring, “JVET common test conditions and software reference configurations for SDR video,” document JVET-N1010, Joint Video
 Experts Team (JVET), Apr. 2019.
-

@@ -1,66 +1,6 @@
-To use the decoder, please download and build the repository as explained in the [Build](https://github.com/fraunhoferhhi/vvdec/wiki/Build) section. This will build a library and an application.
+To use the decoder, please download and build the repository as explained in the [Build](https://github.com/fraunhoferhhi/vvdec/wiki/Build) section. This will build a library and an optional application.
 
-The application can be used to decompress raw VVC bitstreams into y4m or raw YUV files. Please see the help (`vvdecapp --help`) for more information. 
-
-# Usage with FFmpeg
-
-Please see the [guide in VVenC wiki](https://github.com/fraunhoferhhi/vvenc/wiki/FFmpeg-Integration) for instruction on building FFmpeg with VVenC and VVdeC support.
-
-_Obsolete: Please refer to [[1]](#ref1) for instructions on how to include VVC support into standard open source software._
-
-# Build MPV-Android with VVC support
-
-- Install build prerequisites (debian/ubuntu)
-  ```
-  sudo apt-get install default-jdk-headless wget patch
-  ```
-- Get the MPV-Android source and apply the patch to enable the VVdeC integration
-  ```
-  git clone https://github.com/mpv-android/mpv-android
-  wget https://raw.githubusercontent.com/wiki/fraunhoferhhi/vvdec/data/patch/mpv-android-2024-08-20_vvdec-integration.patch -O mpv-android-2024-08-20_vvdec-integration.patch
-  cd mpv-android
-  patch -f -p 1 <../mpv-android-2024-08-20_vvdec-integration.patch
-  ```
-  If the previous `patch` command did not succeed try:
-  ```
-  git clean -fd
-  git reset --hard
-  git checkout 2024-08-20
-  patch -p 1 <../mpv-android-2024-08-20_vvdec-integration.patch
-  ```
-- Go to the buildscripts directory:
-  ```
-  cd buildscripts
-  ```
-- The build scripts try to install the latest version of Meson system wide using `pip`. This is not allowed in recent python versions (at least on debian), so we setup a virtual environment.
-  ```
-  sudo apt-get install python3-venv
-  python3 -m venv venv
-  . ./venv/bin/activate
-  ```
-- Download all remaining dependencies and Android SDK & NDK
-  ```
-  ./download.sh
-  ```
-- Start the actual build. This builds MPV-Android for arm64 only.
-  ```
-  ./buildall.sh --arch arm64
-  ```
-  - If the previous step fails, with a message about missing armv7l architecture binaries, run the following to build the missing libraries:
-    ```
-    ./buildall.sh
-    ```
-  - to add further architectures to the generated universal APK (e.g. x86_64), call the build script again like this:
-    ```
-    ./buildall.sh --arch x86_64
-    ```
-- Install the compiled APK:
-  ```
-  adb install ../app/build/outputs/apk/default/debug/app-default-arm64-v8a-debug.apk
-  # or
-  adb install ../app/build/outputs/apk/default/debug/app-default-universal-debug.apk
-  ```
-For further information see `buildscripts/README.md` in the mpv-android repository.
+The application can be used to decompress raw VVC bitstreams into y4m or raw YUV files. Please see the help (`vvdecapp --help`) for more information.
 
 # Standalone decoder application (deprecated)
 
@@ -115,7 +55,7 @@ vvdecDecoder* decoder = vvdec_decoder_open( &params );
 2.	Allocate and initialize the access unit storage. We assume MaxNaluSize is set to the maximum size of a NAL unit appearing in the bitstream.
 ```cpp
 vvdecAccessUnit* au = vvdec_accessUnit_alloc();
-vvdec_accessUnit_default( au ); 
+vvdec_accessUnit_default( au );
 vvdec_accessUnit_alloc_payload( au, MaxNaluSize );
 ```
 3.	Read one NAL unit from the bitstream (not shown here), assign it to the access unit payload, and set the payloadUsedSize accordingly.
@@ -138,7 +78,7 @@ if ( frame ) {
 }
 ```
 5.	Repeat from steps 3 and 4 until all NAL units have been passed to the decoder. Then start flushing the decoder (step 6).
-6.	Wait for and extract next decoded frame from the decoder. As before, the decoder will return VVDEC_OK, when a frame is produced. When all frames have been decoded VVDEC_EOF will signal the end of the sequence. 
+6.	Wait for and extract next decoded frame from the decoder. As before, the decoder will return VVDEC_OK, when a frame is produced. When all frames have been decoded VVDEC_EOF will signal the end of the sequence.
 ```cpp
 vvdecFrame* frame = nullptr;
 int ret = vvdec_flush( decoder, &frame );
