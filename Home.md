@@ -1,6 +1,6 @@
-| [Build](https://github.com/fraunhoferhhi/vvdec/wiki/Build) | [Usage](https://github.com/fraunhoferhhi/vvdec/wiki/How-to-use-VVdeC) | [Integration](https://github.com/fraunhoferhhi/vvdec/wiki/Integration) |
-| --- | --- | --- |
-| <div align="left">Compiling, installing and developing for VVdeC</div> | <div align="left">Using VVdeC</div> | <div align="left">Library integration into frameworks and applications </div>
+| [Build](https://github.com/fraunhoferhhi/vvdec/wiki/Build) | [Usage](https://github.com/fraunhoferhhi/vvdec/wiki/How-to-use-VVdeC) | [FFmpeg Integration](https://github.com/fraunhoferhhi/vvdec/wiki/Integration-FFmpeg) | [MPV Integration](https://github.com/fraunhoferhhi/vvdec/wiki/Integration-MPV) |
+| --- | --- | --- | --- |
+| <div align="left">Compiling, installing and developing for VVdeC</div> | <div align="left">Using VVdeC</div> | <div align="left">FFmpeg integration </div> | <div align="left">MPV player  integration </div>
 
 # VVdeC
 
