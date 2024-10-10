@@ -1,6 +1,6 @@
-| [Build](https://github.com/fraunhoferhhi/vvdec/wiki/Build) | [Usage](https://github.com/fraunhoferhhi/vvdec/wiki/How-to-use-VVdeC) | [FFmpeg Integration](https://github.com/fraunhoferhhi/vvdec/wiki/Integration-FFmpeg) | [MPV Integration](https://github.com/fraunhoferhhi/vvdec/wiki/Integration-MPV) |
-| --- | --- | --- | --- |
-| <div align="left">Compiling, installing and developing for VVdeC</div> | <div align="left">Using VVdeC</div> | <div align="left">FFmpeg integration </div> | <div align="left">MPV player  integration </div>
+| [Build](https://github.com/fraunhoferhhi/vvdec/wiki/Build) | [Usage](https://github.com/fraunhoferhhi/vvdec/wiki/How-to-use-VVdeC) | [FFmpeg](https://github.com/fraunhoferhhi/vvdec/wiki/Integration-in_FFmpeg) , [MPV](https://github.com/fraunhoferhhi/vvdec/wiki/Integration-in_MPV) |
+| --- | --- | --- |
+| <div align="left">Compiling, installing and developing for VVdeC</div> | <div align="left">Using VVdeC</div> | <div align="left">Integration in frameworks and applications </div>
 
 # VVdeC
 
@@ -36,9 +36,9 @@ VVdeC can decode raw bitstreams created by any VVC standard compliant encoder, e
   </tr>
   <tr>
     <td>Win32</td>
-    <td>:heavy_check_mark:</td>
+    <td>:white_check_mark:</td>
     <td>x86</td>
-    <td>:heavy_check_mark:</td>
+    <td>:white_check_mark:</td>
     <td></td>
     <td></td>
     <td></td>
@@ -46,45 +46,45 @@ VVdeC can decode raw bitstreams created by any VVC standard compliant encoder, e
     <td></td>
     <td></td>
     <td>Edge</td>
-    <td>:heavy_check_mark:</td>
+    <td>:white_check_mark:</td>
   </tr>
   <tr>
     <td>x64</td>
-    <td>:heavy_check_mark:</td>
+    <td>:white_check_mark:</td>
     <td>x86_64</td>
-    <td>:heavy_check_mark:</td>
+    <td>:white_check_mark:</td>
     <td>x64</td>
-    <td>:heavy_check_mark:</td>
+    <td>:white_check_mark:</td>
     <td></td>
     <td></td>
     <td></td>
     <td></td>
     <td>Firefox</td>
-    <td>:heavy_check_mark:</td>
+    <td>:white_check_mark:</td>
   </tr>
   <tr>
     <td>armv7</td>
     <td>:black_square_button:</td>
     <td>armv7</td>
-    <td>:heavy_check_mark:</td>
+    <td>:white_check_mark:</td>
     <td></td>
     <td></td>
     <td>armv7</td>
-    <td>:heavy_check_mark:</td>
+    <td>:white_check_mark:</td>
     <td>armv7</td>
     <td>:black_square_button:</td>
     <td>Chrome</td>
-    <td>:heavy_check_mark:</td>
+    <td>:white_check_mark:</td>
   </tr>
   <tr>
     <td>aarch64</td>
     <td>:black_square_button:</td>
     <td>aarch64</td>
-    <td>:heavy_check_mark:</td>
+    <td>:white_check_mark:</td>
     <td>arm64</td>
-    <td>:heavy_check_mark:</td>
+    <td>:white_check_mark:</td>
     <td>aarch64</td>
-    <td>:heavy_check_mark:</td>
+    <td>:white_check_mark:</td>
     <td>arm64</td>
     <td>:black_square_button:</td>
     <td>Safari</td>
@@ -92,7 +92,7 @@ VVdeC can decode raw bitstreams created by any VVC standard compliant encoder, e
   </tr>
 </table>
 
-:heavy_check_mark: tested and works :black_square_button: needs testing (might already work) :x: does not work
+:white_check_mark: tested and works :black_square_button: needs testing (might already work) :x: does not work
 
 * Support for armv7, aarch64, and arm64 by using [SIMD everywhere](https://github.com/simd-everywhere)  
 * Browser (WASM) support through [Emscripten](https://emscripten.org/) compilation to [WebAssembly](https://webassembly.org/)
