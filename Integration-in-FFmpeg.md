@@ -11,7 +11,8 @@ The following procedure to patch FFmpeg with VVdeC support is tested with FFmpeg
 
 1. Build and install VVdeC where it can be found by pkg-config
 * Build [VVdeC](https://github.com/fraunhoferhhi/vvdec/wiki/Build#build-using-makefile) shared and install into a system path, e.g.:  
-`sudo make install install-prefix=/usr/local`  
+`make release-shared install-prefix=/usr/local`  
+`sudo make install`  
 
 2. Clone FFmpeg and go into the downloaded folder  
 * `git clone https://git.ffmpeg.org/ffmpeg.git ffmpeg`
