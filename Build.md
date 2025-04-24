@@ -98,6 +98,7 @@ Some of the major options for makefile or plain cmake can be found in the follow
 | CMAKE_VERBOSE_MAKEFILE     | verbose        | Off     | set cmake verbose mode
 | CMAKE_INSTALL_PREFIX       | install-prefix | -       | set install location
 | CMAKE_TOOLCHAIN_FILE       | toolchainfile  | -       | set special toolchain file (e.g. minGW)
+| CMAKE_SKIP_INSTALL_RPATH   | -              | Off     | do not include RPATHs in the install tree
 | VVDEC_INSTALL_VVDECAPP     | install-vvdecapp | Off   | install vvdecapp (default: library and headers only)
 | VVDEC_ENABLE_LINK_TIME_OPT | disable-lto | Off (LTO On)  | use link time optimization
 | VVDEC_OPT_TARGET_ARCH      | enable-arch | - | set architecture specific optimization
