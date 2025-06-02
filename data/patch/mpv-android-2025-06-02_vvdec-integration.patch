@@ -1,0 +1,100 @@
+diff --git a/app/src/main/jni/Android.mk b/app/src/main/jni/Android.mk
+index 487762c..d4c1496 100644
+--- a/app/src/main/jni/Android.mk
++++ b/app/src/main/jni/Android.mk
+@@ -13,6 +13,11 @@ ifeq ($(TARGET_ARCH_ABI),x86)
+ PREFIX = $(PREFIX_X86)
+ endif
+ 
++include $(CLEAR_VARS)
++LOCAL_MODULE := libvvdec
++LOCAL_SRC_FILES := $(PREFIX)/lib/$(LOCAL_MODULE).so
++include $(PREBUILT_SHARED_LIBRARY)
++
+ include $(CLEAR_VARS)
+ LOCAL_MODULE := libswresample
+ LOCAL_SRC_FILES := $(PREFIX)/lib/$(LOCAL_MODULE).so
+diff --git a/buildscripts/include/depinfo.sh b/buildscripts/include/depinfo.sh
+index a228745..81f7f98 100755
+--- a/buildscripts/include/depinfo.sh
++++ b/buildscripts/include/depinfo.sh
+@@ -22,7 +22,8 @@ v_mbedtls=3.5.2
+ 
+ dep_mbedtls=()
+ dep_dav1d=()
+-dep_ffmpeg=(mbedtls dav1d)
++dep_vvdec=()
++dep_ffmpeg=(mbedtls dav1d vvdec)
+ dep_freetype2=()
+ dep_fribidi=()
+ dep_harfbuzz=()
+diff --git a/buildscripts/include/download-deps.sh b/buildscripts/include/download-deps.sh
+index 1b03e80..53e15f8 100755
+--- a/buildscripts/include/download-deps.sh
++++ b/buildscripts/include/download-deps.sh
+@@ -17,10 +17,16 @@ fi
+ # dav1d
+ [ ! -d dav1d ] && git clone https://github.com/videolan/dav1d
+ 
++# vvdec
++[ ! -d vvdec ] && git clone https://github.com/fraunhoferhhi/vvdec
++
+ # ffmpeg
+ if [ ! -d ffmpeg ]; then
+ 	git clone https://github.com/FFmpeg/FFmpeg ffmpeg
+ 	[ $TRAVIS -eq 1 ] && ( cd ffmpeg; git checkout $v_travis_ffmpeg )
++
++	$WGET https://raw.githubusercontent.com/wiki/fraunhoferhhi/vvdec/data/patch/v7-0001-avcodec-add-external-dec-libvvdec-for-H266-VVC.patch -O - | \
++		patch -d ffmpeg -p1
+ fi
+ 
+ # freetype2
+diff --git a/buildscripts/scripts/ffmpeg.sh b/buildscripts/scripts/ffmpeg.sh
+index c9c73a7..f0c76c8 100755
+--- a/buildscripts/scripts/ffmpeg.sh
++++ b/buildscripts/scripts/ffmpeg.sh
+@@ -28,7 +28,7 @@ args=(
+ 	--arch=${ndk_triple%%-*} --cpu=$cpu
+ 	--extra-cflags="-I$prefix_dir/include $cpuflags" --extra-ldflags="-L$prefix_dir/lib"
+ 
+-	--enable-{jni,mediacodec,mbedtls,libdav1d} --disable-vulkan
++	--enable-{jni,mediacodec,mbedtls,libdav1d,libvvdec} --disable-vulkan
+ 	--disable-static --enable-shared --enable-{gpl,version3}
+ 
+ 	# disable unneeded parts
+diff --git a/buildscripts/scripts/vvdec.sh b/buildscripts/scripts/vvdec.sh
+new file mode 100755
+index 0000000..cb03d9a
+--- /dev/null
++++ b/buildscripts/scripts/vvdec.sh
+@@ -0,0 +1,30 @@
++#!/bin/bash -e
++
++. ../../include/path.sh
++
++if [ "$1" == "build" ]; then
++	true
++elif [ "$1" == "clean" ]; then
++	rm -rf _build$ndk_suffix
++	exit 0
++else
++	exit 255
++fi
++
++mkdir -p _build$ndk_suffix
++cd _build$ndk_suffix
++
++cmake .. \
++	-DCMAKE_TOOLCHAIN_FILE="$DIR/sdk/android-ndk-${v_ndk}/build/cmake/android.toolchain.cmake" \
++	-DANDROID_TOOLCHAIN_NAME=${ndk_triple}-clang \
++	-DANDROID_PLATFORM=29 \
++	-DCMAKE_BUILD_TYPE=Release \
++	-DCMAKE_STAGING_PREFIX="$prefix_dir" \
++	-DCMAKE_INSTALL_PREFIX="/usr/local" \
++	-DVVDEC_TOPLEVEL_OUTPUT_DIRS=OFF \
++	-DVVDEC_ENABLE_LINK_TIME_OPT=ON \
++	-DVVDEC_ENABLE_X86_SIMD=ON \
++	-DBUILD_SHARED_LIBS=1 \
++
++cmake --build .
++cmake --build . --target install
