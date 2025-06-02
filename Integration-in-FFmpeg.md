@@ -18,9 +18,9 @@ The following procedure to patch FFmpeg with VVdeC support is tested with FFmpeg
 * `git clone https://git.ffmpeg.org/ffmpeg.git ffmpeg`
 * `cd ffmpeg`
 3. Checkout the master
-4. Download the [libvvdec patch](https://raw.githubusercontent.com/wiki/fraunhoferhhi/vvdec/data/patch/v6-0001-avcodec-add-external-dec-libvvdec-for-H266-VVC.patch).  
+4. Download the [libvvdec patch](https://raw.githubusercontent.com/wiki/fraunhoferhhi/vvdec/data/patch/v7-0001-avcodec-add-external-dec-libvvdec-for-H266-VVC.patch).  
 (Attention: the latest official [libvvdec patchset from FFmpeg patchwork](https://patchwork.ffmpeg.org/project/ffmpeg/patch/20240514150936.39657-3-chris10317h5@gmail.com/mbox/) can not be applied anymore since the file ``configure`` changed in the ffmpeg master. The new provided patch is aligned to the current ffmpeg master):  
-* `wget -O libvvdec.patch https://raw.githubusercontent.com/wiki/fraunhoferhhi/vvdec/data/patch/v6-0001-avcodec-add-external-dec-libvvdec-for-H266-VVC.patch
+* `wget -O libvvdec.patch https://raw.githubusercontent.com/wiki/fraunhoferhhi/vvdec/data/patch/v7-0001-avcodec-add-external-dec-libvvdec-for-H266-VVC.patch
 `  
 5. Patch with the latest VVdeC Patch from the FFmpeg patchwork  
 * `patch -p 1 < libvvdec.patch`  
@@ -67,7 +67,7 @@ Alternatively install via Homebrew: `brew install vvdec`
 
 As building FFmpeg for Windows can be tricky, we recommend the [Media Autobuild Suite](https://github.com/m-ab-s/media-autobuild_suite) (m-ab-s).  
 VVdeC (as well as VVenC) is already part of the suite and must be enabled during the script setup to get VVC support in FFmpeg.  
-To add VVdeC into FFmpeg a [libvvdec patch](https://raw.githubusercontent.com/wiki/fraunhoferhhi/vvdec/data/patch/v6-0001-avcodec-add-external-dec-libvvdec-for-H266-VVC.patch) is provided, that is based on the latest official [libvvdec patchset ](https://patchwork.ffmpeg.org/project/ffmpeg/patch/20240514150936.39657-3-chris10317h5@gmail.com/mbox/) from Thomas Siedel/Christian Bartnik, since the official patch cannot be applied to the FFmpeg master anymore.
+To add VVdeC into FFmpeg a [libvvdec patch](https://raw.githubusercontent.com/wiki/fraunhoferhhi/vvdec/data/patch/v7-0001-avcodec-add-external-dec-libvvdec-for-H266-VVC.patch) is provided, that is based on the latest official [libvvdec patchset ](https://patchwork.ffmpeg.org/project/ffmpeg/patch/20240514150936.39657-3-chris10317h5@gmail.com/mbox/) from Thomas Siedel/Christian Bartnik, since the official patch cannot be applied to the FFmpeg master anymore.
 This patch already has been integrated into the the m-ab-s suite which means as soon as VVdeC is enabled in the options, it will be build automatically and added into FFmpeg.
 
 Follow the guide given in the Media Autobuild Suite to build FFmpeg.
@@ -126,6 +126,8 @@ Run FFmpeg help to see available options for decoder:
 `    General capabilities: delay threads`  
 `    Threading capabilities: other`  
 `    Supported pixel formats: gray gray10le yuv420p yuv422p yuv444p yuv420p10le yuv422p10le yuv444p10le`  
+`libvvdec AVOptions:`  
+`  -filmgrain         <boolean>    .D.V....... set usage of filemgrain SEI (default true)`  
 
 # Usage
 
