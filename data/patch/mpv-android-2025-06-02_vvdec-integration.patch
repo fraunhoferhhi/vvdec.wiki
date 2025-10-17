@@ -44,7 +44,7 @@ index 1b03e80..53e15f8 100755
  	git clone https://github.com/FFmpeg/FFmpeg ffmpeg
  	[ $TRAVIS -eq 1 ] && ( cd ffmpeg; git checkout $v_travis_ffmpeg )
 +
-+	$WGET https://raw.githubusercontent.com/wiki/fraunhoferhhi/vvdec/data/patch/v7-0001-avcodec-add-external-dec-libvvdec-for-H266-VVC.patch -O - | \
++	$WGET https://raw.githubusercontent.com/wiki/fraunhoferhhi/vvdec/data/patch/v8-0001-avcodec-add-external-dec-libvvdec-for-H266-VVC.patch -O - | \
 +		patch -d ffmpeg -p1
  fi
  
