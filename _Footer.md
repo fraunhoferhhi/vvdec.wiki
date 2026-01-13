@@ -1,1 +1,1 @@
-[Home](https://github.com/fraunhoferhhi/vvdec/wiki) | [Build](https://github.com/fraunhoferhhi/vvdec/wiki/Build) | [Usage](https://github.com/fraunhoferhhi/vvdec/wiki/How-to-use-VVdeC) | Copyright © 2018-2025 Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.
+[Home](https://github.com/fraunhoferhhi/vvdec/wiki) | [Build](https://github.com/fraunhoferhhi/vvdec/wiki/Build) | [Usage](https://github.com/fraunhoferhhi/vvdec/wiki/How-to-use-VVdeC) | Copyright © 2018-2026 Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.
