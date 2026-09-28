@@ -1,7 +1,7 @@
-From c39f153f94b884394db412051727a6da07af5e5f Mon Sep 17 00:00:00 2001
+From 33e2e5c3043bb5ec13079acf515ae18dc2591003 Mon Sep 17 00:00:00 2001
 From: Thomas Siedel <thomas.ff@spin-digital.com>
-Date: Mon, 2 Oct 2025 11:44:14 +0200
-Subject: [PATCH v8] avcodec: add external dec libvvdec for H266/VVC
+Date: Mon, 28 Sep 2026 17:04:58 +0200
+Subject: [PATCH] avcodec: add external dec libvvdec for H266/VVC
 
 Add external decoder VVdeC for H266/VVC decoding.
 Register new decoder libvvdec.
@@ -9,17 +9,20 @@ Add libvvdec to wrap the vvdec interface.
 Enable decoder by adding --enable-libvvdec in configure step.
 
 Co-authored-by: Christian Bartnik <chris10317h5@gmail.com>
+Co-authored-by: Gabriel Hege <gabriel.hege@hhi.fraunhofer.de>
 ---
- configure              | 5 +++++
- libavcodec/Makefile    | 1 +
- libavcodec/allcodecs.c | 1 +
- 3 files changed, 7 insertions(+)
+ configure              |   5 +
+ libavcodec/Makefile    |   1 +
+ libavcodec/allcodecs.c |   1 +
+ libavcodec/libvvdec.c  | 637 +++++++++++++++++++++++++++++++++++++++++
+ 4 files changed, 644 insertions(+)
+ create mode 100644 libavcodec/libvvdec.c
 
 diff --git a/configure b/configure
-index f61128bce6..e54f9b5a75 100755
+index 86a2437265..f0211e05bf 100755
 --- a/configure
 +++ b/configure
-@@ -295,6 +295,7 @@ External library support:
+@@ -300,6 +300,7 @@ External library support:
                             native implementation exists [no]
    --enable-libvpx          enable VP8 and VP9 de/encoding via libvpx [no]
    --enable-libvvenc        enable H.266/VVC encoding via vvenc [no]
@@ -27,7 +30,7 @@ index f61128bce6..e54f9b5a75 100755
    --enable-libwebp         enable WebP encoding via libwebp [no]
    --enable-libx264         enable H.264 encoding via x264 [no]
    --enable-libx265         enable HEVC encoding via x265 [no]
-@@ -1988,6 +1989,7 @@ EXTERNAL_LIBRARY_LIST="
+@@ -2102,6 +2103,7 @@ EXTERNAL_LIBRARY_LIST="
      libvorbis
      libvpx
      libvvenc
@@ -35,7 +38,7 @@ index f61128bce6..e54f9b5a75 100755
      libwebp
      libxevd
      libxevdb
-@@ -3628,6 +3630,8 @@ libvpx_vp8_encoder_deps="libvpx"
+@@ -3827,6 +3829,8 @@ libvpx_vp8_encoder_deps="libvpx"
  libvpx_vp9_decoder_deps="libvpx"
  libvpx_vp9_encoder_deps="libvpx"
  libvvenc_encoder_deps="libvvenc"
@@ -44,7 +47,7 @@ index f61128bce6..e54f9b5a75 100755
  libwebp_encoder_deps="libwebp"
  libwebp_anim_encoder_deps="libwebp"
  libx262_encoder_deps="libx262"
-@@ -7118,6 +7122,7 @@ enabled libvpx            && {
+@@ -7429,6 +7433,7 @@ enabled libvpx            && {
  }
  
  enabled libvvenc          && require_pkg_config libvvenc "libvvenc >= 1.6.1" "vvenc/vvenc.h" vvenc_get_version
@@ -53,10 +56,10 @@ index f61128bce6..e54f9b5a75 100755
      enabled libwebp_encoder      && require_pkg_config libwebp "libwebp >= 0.2.0" webp/encode.h WebPGetEncoderVersion
      enabled libwebp_anim_encoder && check_pkg_config libwebp_anim_encoder "libwebpmux >= 0.4.0" webp/mux.h WebPAnimEncoderOptionsInit; }
 diff --git a/libavcodec/Makefile b/libavcodec/Makefile
-index 5e052140db..ba56f8ea9a 100644
+index 1410bd8142..f41bec23cd 100644
 --- a/libavcodec/Makefile
 +++ b/libavcodec/Makefile
-@@ -1181,6 +1181,7 @@ OBJS-$(CONFIG_LIBVPX_VP8_ENCODER)         += libvpxenc.o
+@@ -1222,6 +1222,7 @@ OBJS-$(CONFIG_LIBVPX_VP8_ENCODER)         += libvpxenc.o
  OBJS-$(CONFIG_LIBVPX_VP9_DECODER)         += libvpxdec.o
  OBJS-$(CONFIG_LIBVPX_VP9_ENCODER)         += libvpxenc.o
  OBJS-$(CONFIG_LIBVVENC_ENCODER)           += libvvenc.o
@@ -65,10 +68,10 @@ index 5e052140db..ba56f8ea9a 100644
  OBJS-$(CONFIG_LIBWEBP_ANIM_ENCODER)       += libwebpenc_common.o libwebpenc_animencoder.o
  OBJS-$(CONFIG_LIBX262_ENCODER)            += libx264.o
 diff --git a/libavcodec/allcodecs.c b/libavcodec/allcodecs.c
-index cd4f6ecd59..d2ccaffed1 100644
+index 695214f192..5de6e7011c 100644
 --- a/libavcodec/allcodecs.c
 +++ b/libavcodec/allcodecs.c
-@@ -811,6 +811,7 @@ extern const FFCodec ff_libvpx_vp8_decoder;
+@@ -831,6 +831,7 @@ extern const FFCodec ff_libvpx_vp8_decoder;
  extern FFCodec ff_libvpx_vp9_encoder;
  extern const FFCodec ff_libvpx_vp9_decoder;
  extern const FFCodec ff_libvvenc_encoder;
@@ -78,10 +81,10 @@ index cd4f6ecd59..d2ccaffed1 100644
  extern const FFCodec ff_libwebp_encoder;
 diff --git a/libavcodec/libvvdec.c b/libavcodec/libvvdec.c
 new file mode 100644
-index 0000000000..7cb62db28f
+index 0000000000..b620dc676f
 --- /dev/null
 +++ b/libavcodec/libvvdec.c
-@@ -0,0 +1,624 @@
+@@ -0,0 +1,637 @@
 +/*
 + * H.266 decoding using the VVdeC library
 + *
@@ -382,21 +385,29 @@ index 0000000000..7cb62db28f
 +    return 0;
 +}
 +
-+static void export_stream_params(AVCodecContext *avctx, const H266RawSPS *sps)
++static int export_stream_params(AVCodecContext *avctx, const H266RawSPS *sps)
 +{
++    const AVPixFmtDescriptor *desc;
++    int ret;
++
++    ret = set_pixel_format(avctx, sps);
++    if (ret < 0)
++        return ret;
++    desc = av_pix_fmt_desc_get(avctx->pix_fmt);
++
 +    avctx->coded_width  = sps->sps_pic_width_max_in_luma_samples;
 +    avctx->coded_height = sps->sps_pic_height_max_in_luma_samples;
++    /* the conformance window offsets are in units of SubWidthC/SubHeightC */
 +    avctx->width        = sps->sps_pic_width_max_in_luma_samples -
-+                          sps->sps_conf_win_left_offset -
-+                          sps->sps_conf_win_right_offset;
++                          ((sps->sps_conf_win_left_offset +
++                            sps->sps_conf_win_right_offset) << desc->log2_chroma_w);
 +    avctx->height       = sps->sps_pic_height_max_in_luma_samples -
-+                          sps->sps_conf_win_top_offset -
-+                          sps->sps_conf_win_bottom_offset;
-+    avctx->has_b_frames = sps->sps_max_sublayers_minus1 + 1;
++                          ((sps->sps_conf_win_top_offset +
++                            sps->sps_conf_win_bottom_offset) << desc->log2_chroma_h);
++    avctx->has_b_frames =
++        sps->sps_dpb_params.dpb_max_num_reorder_pics[sps->sps_max_sublayers_minus1];
 +    avctx->profile      = sps->profile_tier_level.general_profile_idc;
 +    avctx->level        = sps->profile_tier_level.general_level_idc;
-+
-+    set_pixel_format( avctx, sps);
 +
 +    avctx->color_range = sps->vui.vui_full_range_flag ? AVCOL_RANGE_JPEG :
 +                         AVCOL_RANGE_MPEG;
@@ -428,6 +439,8 @@ index 0000000000..7cb62db28f
 +                  sps->sps_general_timing_hrd_parameters.num_units_in_tick,
 +                  sps->sps_general_timing_hrd_parameters.time_scale, INT_MAX);
 +    }
++
++    return 0;
 +}
 +
 +static av_cold int vvdec_dec_init(AVCodecContext *avctx)
@@ -488,8 +501,11 @@ index 0000000000..7cb62db28f
 +            if (ret < 0)
 +                return ret;
 +
-+            if (h266->sps[0] != NULL)
-+                export_stream_params(avctx, h266->sps[0]);
++            if (h266->sps[0] != NULL) {
++                ret = export_stream_params(avctx, h266->sps[0]);
++                if (ret < 0)
++                    return ret;
++            }
 +        }
 +    }
 +
@@ -707,5 +723,5 @@ index 0000000000..7cb62db28f
 +    .caps_internal  = FF_CODEC_CAP_AUTO_THREADS,
 +};
 -- 
-2.43.0
+2.53.0
 
