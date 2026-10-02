@@ -1,7 +1,7 @@
 In the following, key publications (including standardization input documents) regarding VVdeC, its development and implementation aspects are listed:
 
 For general referencing of VVdeC, please use:
-* A. Wieckowski el al., "**Towards a Live Software Decoder Implementation for the Upcoming Versatile Video Coding (VVC) Codec**," IEEE International Conference on Image Processing (ICIP 2020), Virtual Conference, 2020.
+* A. Wieckowski el al., "**Towards a Live Software Decoder Implementation for the Upcoming Versatile Video Coding (VVC) Codec**," IEEE International Conference on Image Processing (ICIP 2020), Virtual Conference, 2020, doi: 10.1109/ICIP40778.2020.9191199.
 
 Other Publications:
 * B. Bross, C. Lehmann, G. Hege, A. Wieckowski, and D. Marpe, "**Open and optimized VVC Implementations on ARM Architectures**," 2nd Conference on Mile-High Video (MHV '23), Denver, CO, USA, ACM, May 2023, pp. 34–38, doi: 10.1145/3588444.3591001.
